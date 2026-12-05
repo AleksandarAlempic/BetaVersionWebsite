@@ -238,19 +238,17 @@ window.map = null;
 
 
 <style id="kvfit-calories-position-fix">
-/* Calories: srednja pozicija izmedju Distance i Speed; koristi postojeci route prikaz */
+/* Calories je centriran izmedju Distance i Speed i koristi isti font kao Speed */
 #calories {
     position: absolute !important;
-    margin-left: 35% !important;
+    left: 50% !important;
+    margin-left: 0 !important;
+    transform: translateX(-50%) !important;
     margin-top: -5% !important;
-    font-size: 44px !important;
-    font-weight: bold !important;
     z-index: 1000001 !important;
-    color: white !important;
     white-space: nowrap !important;
 }
 
-/* Na mobilnim ekranima Distance i Speed koriste -8% */
 @media screen and (max-width: 900px) {
     #calories {
         margin-top: -8% !important;
@@ -614,8 +612,8 @@ window.map = null;
             <div style="color: white;" id="distance" class="distance">
                 <strong>Distance:</strong> <span style="color: rgb(244, 192, 102);" id="distanceValue">0.00</span> m
             </div>
-            <div style="color: white; display: none;" id="calories" class="speed">
-                <strong>Calories:</strong> <span id="caloriesValue">0</span> kcal
+            <div style="color: white;" id="calories" class="speed">
+                <strong style="color: white">Calories:</strong> <span id="caloriesValue" style="color: rgb(244, 192, 102);">0</span> kcal
             </div>
             <div style="color: white" id="speed" class="speed">
                 <strong style="color: white">Speed:</strong> <span style="color: rgb(244, 192, 102);" id="speedValue">0.00</span> km/h
