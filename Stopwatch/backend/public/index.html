@@ -233,7 +233,39 @@ radial-gradient(circle at center,
 window.APP_READY = false;
 window.map = null;
 </script>
-        </head>
+        
+<style id="kvfit-route-metrics-layout">
+/* KV Fit: three live route metrics in one horizontal row */
+#distance, #speed, #calories {
+    position: absolute !important;
+    top: auto !important;
+    margin-top: 40% !important;
+    font-size: 24px !important;
+    font-weight: bold;
+    color: #fff !important;
+    white-space: nowrap;
+    z-index: 1000000 !important;
+}
+#distance { left: 5% !important; margin-left: 0 !important; }
+#speed { left: 37% !important; margin-left: 0 !important; }
+#calories { left: 69% !important; margin-left: 0 !important; }
+#distance strong, #speed strong, #calories strong,
+#distance span, #speed span, #calories span {
+    color: #fff !important;
+}
+@media (max-width: 1000px) {
+    #distance, #speed, #calories {
+        top: auto !important;
+        margin-top: -5% !important;
+        font-size: 17px !important;
+    }
+    #distance { left: 2% !important; }
+    #speed { left: 35% !important; }
+    #calories { left: 66% !important; }
+}
+</style>
+
+</head>
         <!-- a -->
         <body>
         <!-- KV FIT LOGOUT BUTTON -->
@@ -596,6 +628,9 @@ window.map = null;
             <div style="color: white;"  id="averageSpeed" class="speed">
                 <strong>Speed:</strong> <span style="color: white;" id="averageSpeedValue">0.00</span> km/h
             </div>
+            <div style="color: white; display: none;" id="calories" class="speed">
+                <strong>Calories:</strong> <span id="caloriesValue">0</span> kcal
+            </div>
             <div class="Root" id="map-content" style="display:none;max-height: 770px; margin-left: 7% !important; margin-top: 25.5%;">
                 <!-- <div id="map" style="margin-top: 100px; margin-left: 5%" class="trackDiv"></div> -->
                 <div class="map-wrapper" style="
@@ -860,8 +895,10 @@ totalTime = 0;
     '<strong style="color:white !important">Speed:</strong> <span id="speedValue" style="color:white">0.00</span> km/h';
 
 document.getElementById('distance').innerHTML =
-    '<strong style="color:white !important">Distance:</strong> <span id="distanceValue" style="color:white">0.00</span> m'
+    '<strong style="color:white !important">Distance:</strong> <span id="distanceValue" style="color:white">0.00</span> m';
 
+            document.getElementById('caloriesValue').textContent = "0";
+            document.getElementById('calories').style.display = "block";
             document.getElementById('speed').style = "display: block";
             document.getElementById('distance').style.display = "block";
             document.getElementById('averageSpeed').style = "display: none";
@@ -877,6 +914,7 @@ function stopRoute() {
     totalTime = (routeEndTime - routeStartTime) / 1000;
 
     document.getElementById('speed').style.display = "none";
+    document.getElementById('calories').style.display = "none";
     document.querySelector('#speed strong').style.setProperty('color', 'white', 'important');
 
     const averageSpeed = (totalDistance / 1000) / (totalTime / 3600);
