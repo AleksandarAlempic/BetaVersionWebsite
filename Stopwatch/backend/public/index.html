@@ -238,17 +238,20 @@ window.map = null;
 
 
 <style id="kvfit-calories-position-fix">
-/* Calories prikaz izmedju Distance i Speed na mobilnom prikazu */
+/* Calories ima svoju klasu i nezavisnu poziciju izmedju Distance i Speed. */
 @media (max-width: 1000px) {
-    #calories {
+    #calories.calories {
+        display: none;
         position: absolute !important;
-        margin-left: 35% !important;
-        margin-top: -5% !important;
+        left: 36% !important;
+        margin-left: 0 !important;
+        margin-top: 1.5% !important;
         font-size: 44px !important;
+        line-height: normal !important;
         font-weight: bold !important;
-        z-index: 1000001 !important;
+        z-index: 1000002 !important;
         color: white !important;
-        white-space: nowrap;
+        white-space: nowrap !important;
     }
 }
 </style>
@@ -609,7 +612,7 @@ window.map = null;
             <div style="color: white;" id="distance" class="distance">
                 <strong>Distance:</strong> <span style="color: rgb(244, 192, 102);" id="distanceValue">0.00</span> m
             </div>
-            <div style="color: white; display: none;" id="calories" class="speed">
+            <div style="color: white; display: none;" id="calories" class="calories">
                 <strong>Calories:</strong> <span id="caloriesValue">0</span> kcal
             </div>
             <div style="color: white" id="speed" class="speed">
@@ -885,7 +888,9 @@ document.getElementById('distance').innerHTML =
     '<strong style="color:white !important">Distance:</strong> <span id="distanceValue" style="color:white">0.00</span> m';
 
             document.getElementById('caloriesValue').textContent = "0";
-            document.getElementById('calories').style.display = "block";
+            const caloriesElement = document.getElementById('calories');
+            caloriesElement.style.display = "block";
+            caloriesElement.style.visibility = "visible";
             document.getElementById('speed').style = "display: block";
             document.getElementById('distance').style.display = "block";
             document.getElementById('averageSpeed').style = "display: none";
