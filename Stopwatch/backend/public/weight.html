@@ -331,8 +331,11 @@
 
             showStatus('Weight successfully saved! (' + weight + ' kg)');
 
-            saveButton.disabled = false;
+saveButton.disabled = true;
 
+            setTimeout(() => {
+               window.location.href = '/';
+                   }, 1000);
         });
 
         // INITIALIZE
