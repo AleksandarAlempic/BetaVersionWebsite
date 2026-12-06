@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sr">
 <head>
@@ -127,6 +128,11 @@
             background: #e6ad4c;
         }
 
+        .save-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
         #status {
             margin-top: 18px;
             font-size: 13px;
@@ -192,7 +198,9 @@
                     placeholder="80"
                     min="20"
                     max="300"
-                    step="0.1">
+                    step="0.1"
+                    required>
+
                 <span class="unit">KG</span>
             </div>
 
@@ -203,18 +211,138 @@
                 SAVE WEIGHT
             </button>
 
-            <div id="status"></div>
+            <div id="status" role="status" aria-live="polite"></div>
 
         </div>
 
         <div class="footer">
+
             <div class="footer-title">KV WORKOUT</div>
+
             <div class="footer-subtitle">
                 Old School Real Strength
             </div>
+
         </div>
 
     </div>
+
+    <script type="module">
+
+        // SUPABASE CONNECTION
+
+        import { createClient } from
+            'https://esm.sh/@supabase/supabase-js@2';
+
+        const supabase = createClient(
+            'https://mcuhtmzkszuhhyhydivj.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jdWh0bXprc3p1aGh5aHlkaXZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM5NTIzMDIsImV4cCI6MjA1OTUyODMwMn0.UYL-lVnxir4WBpbU-MWRwP1jAl7S21S-z_mVwUgt8xE'
+        );
+
+        const weightInput = document.getElementById('weight');
+        const saveButton = document.getElementById('saveWeight');
+        const status = document.getElementById('status');
+
+        let currentUser = null;
+
+        function showStatus(message) {
+            status.textContent = message;
+        }
+
+        // CHECK AUTHENTICATION
+
+        async function initializePage() {
+
+            const { data, error } = await supabase.auth.getUser();
+
+            if (error || !data.user) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            currentUser = data.user;
+
+            await loadLatestWeight();
+        }
+
+        // LOAD LAST SAVED WEIGHT
+
+        async function loadLatestWeight() {
+
+            const { data, error } = await supabase
+                .from('user_weights')
+                .select('weight_kg')
+                .eq('user_id', currentUser.id)
+                .order('created_at', { ascending: false })
+                .limit(1)
+                .maybeSingle();
+
+            if (error) {
+                console.error('Weight loading error:', error);
+                showStatus('Could not load saved weight.');
+                return;
+            }
+
+            if (data) {
+                weightInput.value = data.weight_kg;
+                showStatus('Last saved weight: ' + data.weight_kg + ' kg');
+            }
+        }
+
+        // SAVE WEIGHT TO SUPABASE
+
+        saveButton.addEventListener('click', async () => {
+
+            if (!currentUser) {
+                showStatus('Please log in first.');
+                return;
+            }
+
+            const weight = Number(weightInput.value);
+
+            if (
+                !Number.isFinite(weight) ||
+                weight < 20 ||
+                weight > 300
+            ) {
+                showStatus('Please enter a valid weight between 20 and 300 kg.');
+                return;
+            }
+
+            saveButton.disabled = true;
+            showStatus('Saving weight...');
+
+            const { error } = await supabase
+                .from('user_weights')
+                .insert({
+                    user_id: currentUser.id,
+                    weight_kg: weight
+                });
+
+            if (error) {
+
+                console.error('Weight saving error:', error);
+
+                showStatus('Error saving weight: ' + error.message);
+
+                saveButton.disabled = false;
+                return;
+            }
+
+            showStatus('Weight successfully saved! (' + weight + ' kg)');
+
+            saveButton.disabled = false;
+
+        });
+
+        // INITIALIZE
+
+        initializePage().catch(error => {
+            console.error(error);
+            showStatus('An unexpected error occurred.');
+        });
+
+    </script>
 
 </body>
 </html>
