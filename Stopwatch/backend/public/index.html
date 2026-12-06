@@ -851,6 +851,11 @@ function calculateDistanceAndSpeed(lat, lon, accuracy) {
         return;
     }
 
+    // Obračun kalorija za validan GPS interval
+if (window.kvFitUpdateCalories) {
+    window.kvFitUpdateCalories(speed, timeDiff);
+}
+
     // Dodaj pređenu distancu u metrima
     totalDistance += distance;
 
@@ -874,7 +879,13 @@ function calculateDistanceAndSpeed(lat, lon, accuracy) {
 
                     
     // Function to start the route manually
-    function startRoute() {
+   async function startRoute() {
+    try {
+        await window.kvFitWeightReady;
+    } catch (error) {
+        alert("Unesi svoju težinu pre početka treninga.");
+        return;
+    }
 
      
         if (!routeStarted) {
@@ -896,7 +907,7 @@ totalTime = 0;
 document.getElementById('distance').innerHTML =
     '<strong style="color:white !important">Distance:</strong> <span id="distanceValue" style="color:white">0.00</span> m';
 
-            document.getElementById('caloriesValue').textContent = "0";
+            window.kvFitResetCalories();
             document.getElementById('calories').style.display = "block";
             document.getElementById('speed').style = "display: block";
             document.getElementById('distance').style.display = "block";
@@ -938,6 +949,7 @@ function stopRoute() {
         distance: totalDistance / 1000,
         speed: averageSpeed,
         time: totalTime,
+        calories: window.kvFitGetCalories(),
         polyline: polylineCoordinates,
         startLat: startLat,
         startLng: startLng,
@@ -984,6 +996,7 @@ async function submitRoute() {
                         distance: data.distance,
                         speed: data.speed,
                         time: data.time,
+                        calories: data.calories,
                         polyline: data.polyline,
                         startLat: data.startLat,
                         startLng: data.startLng,
@@ -1021,6 +1034,7 @@ async function submitRoute() {
             distance: data.distance,
             speed: data.speed,
             time: data.time,
+            calories: data.calories,
             polyline: data.polyline,
             startLat: data.startLat,
             startLng: data.startLng,
