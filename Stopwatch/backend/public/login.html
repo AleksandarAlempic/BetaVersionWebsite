@@ -100,22 +100,19 @@
 
     .card-content { padding: 27px 25px 24px; }
 
-    /* Logo iznad Old School naslova */
     .login-logo {
-  display: block;
-  width: 320px;
-  min-width: 150px;
-  max-height: 230px;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 22px;
-}
+      display: block;
+      width: 320px;
+      min-width: 150px;
+      max-height: 230px;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 22px;
+    }
 
-    /* Originalni Old School stil */
     .headline {
       margin: 0 0 23px;
       max-width: 350px;
-      /* font-size: clamp(42px, 12vw, 57px); */
       line-height: .91;
       letter-spacing: -1px;
       text-transform: uppercase;
@@ -306,6 +303,7 @@
 
 <body>
   <main class="page">
+
     <div class="brand-row">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
@@ -322,6 +320,7 @@
       <div class="top-stripe" aria-hidden="true"></div>
 
       <div class="card-content">
+
         <img
           class="login-logo"
           src="KVLogo.png"
@@ -329,8 +328,7 @@
         >
 
         <h1 class="headline" id="page-title">
-          Predaja je <br>
-          <span>gora od poraza.</span>
+          <span>NEVER GIVE UP</span>
         </h1>
 
         <p class="intro">
@@ -338,6 +336,7 @@
         </p>
 
         <form id="login-form">
+
           <div class="field">
             <label for="email">Email adresa</label>
             <input
@@ -378,6 +377,7 @@
           </button>
 
           <div class="status" id="status" role="status" aria-live="polite"></div>
+
         </form>
 
         <div class="bottom-rule">Old School - real strength</div>
@@ -386,6 +386,7 @@
           Nemaš nalog?
           <a href="#" id="signup-link">Pridruži se</a>
         </p>
+
       </div>
     </section>
 
@@ -393,26 +394,30 @@
       <span>Built the old-school way.</span>
       <span>KingsVillage Fit © <span id="year"></span></span>
     </footer>
+
   </main>
 
- <script type="module">
+  <script type="module">
+
     const password = document.getElementById('password');
     const toggle = document.getElementById('toggle-password');
     const status = document.getElementById('status');
 
     const { createClient } = await import(
-  'https://esm.sh/@supabase/supabase-js@2'
-);
+      'https://esm.sh/@supabase/supabase-js@2'
+    );
 
-const supabase = createClient(
-  'https://mcuhtmzkszuhhyhydivj.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jdWh0bXprc3p1aGh5aHlkaXZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM5NTIzMDIsImV4cCI6MjA1OTUyODMwMn0.UYL-lVnxir4WBpbU-MWRwP1jAl7S21S-z_mVwUgt8xE'
-);
+    const supabase = createClient(
+      'https://mcuhtmzkszuhhyhydivj.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInJlZiI6Im1jdWh0bXprc3p1aGh5aHlkaXZqIiwiaWF0IjoxNzQzOTUyMzAyLCJleHAiOjIwNTk1MjgzMDJ9.UYL-lVnxir4WBpbU-MWRwP1jAl7S21S-z_mVwUgt8xE'
+    );
 
     toggle.addEventListener('click', () => {
       const show = password.type === 'password';
+
       password.type = show ? 'text' : 'password';
       toggle.textContent = show ? 'SAKRIJ' : 'PRIKAŽI';
+
       toggle.setAttribute(
         'aria-label',
         show ? 'Sakrij lozinku' : 'Prikaži lozinku'
@@ -424,79 +429,114 @@ const supabase = createClient(
       status.classList.add('visible');
     }
 
-   document.getElementById('login-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
+    // LOGIN
 
-  const email = document.getElementById('email').value.trim();
-  const passwordValue = password.value;
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
 
-  showMessage('Prijavljivanje u toku...');
+      event.preventDefault();
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: email,
-    password: passwordValue
-  });
+      const email = document.getElementById('email').value.trim();
+      const passwordValue = password.value;
 
-  if (error) {
-    showMessage('Greška: ' + error.message);
-    return;
-  }
+      showMessage('Prijavljivanje u toku...');
 
-  showMessage('Uspešno ste prijavljeni!');
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: passwordValue
+      });
 
-  window.location.href = '/';
-});
+      if (error) {
+        showMessage('Greška: ' + error.message);
+        return;
+      }
+
+      showMessage('Uspešno ste prijavljeni!');
+
+      // CHECK USER WEIGHT
+
+      const { data: weightData, error: weightError } = await supabase
+        .from('user_weights')
+        .select('id')
+        .eq('user_id', data.user.id)
+        .limit(1)
+        .maybeSingle();
+
+      if (weightError) {
+        console.error('Weight check error:', weightError);
+        showMessage('Greška pri proveri težine: ' + weightError.message);
+        return;
+      }
+
+      // REDIRECT
+
+      if (!weightData) {
+        window.location.href = '/weight.html';
+      } else {
+        window.location.href = '/';
+      }
+
+    });
+
+    // PASSWORD RESET
 
     document.getElementById('forgot-link').addEventListener('click', async (event) => {
-  event.preventDefault();
 
-  const email = document.getElementById('email').value.trim();
+      event.preventDefault();
 
-  if (!email) {
-    showMessage('Prvo unesi svoju email adresu.');
-    document.getElementById('email').focus();
-    return;
-  }
+      const email = document.getElementById('email').value.trim();
 
-  showMessage('Šaljemo link za resetovanje lozinke...');
+      if (!email) {
+        showMessage('Prvo unesi svoju email adresu.');
+        document.getElementById('email').focus();
+        return;
+      }
 
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: 'https://betaversionwebsite.onrender.com/reset-password.html'
-  });
+      showMessage('Šaljemo link za resetovanje lozinke...');
 
-  if (error) {
-    showMessage('Greška: ' + error.message);
-    return;
-  }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://betaversionwebsite.onrender.com/reset-password.html'
+      });
 
-  showMessage('Ako nalog postoji, poslali smo email sa linkom za resetovanje lozinke.');
-});
+      if (error) {
+        showMessage('Greška: ' + error.message);
+        return;
+      }
 
-   document.getElementById('signup-link').addEventListener('click', async (event) => {
-  event.preventDefault();
+      showMessage('Ako nalog postoji, poslali smo email sa linkom za resetovanje lozinke.');
 
-  const emailInput = document.getElementById('email');
+    });
 
-  if (!emailInput.reportValidity() || !password.reportValidity()) {
-    return;
-  }
+    // SIGN UP
 
-  showMessage('Kreiranje naloga u toku...');
+    document.getElementById('signup-link').addEventListener('click', async (event) => {
 
-  const { data, error } = await supabase.auth.signUp({
-    email: emailInput.value.trim(),
-    password: password.value
-  });
+      event.preventDefault();
 
-  if (error) {
-    showMessage('Greška: ' + error.message);
-    return;
-  }
+      const emailInput = document.getElementById('email');
 
-  showMessage('Uspešna registracija! Proveri email i potvrdi svoj nalog.');
-});
+      if (!emailInput.reportValidity() || !password.reportValidity()) {
+        return;
+      }
+
+      showMessage('Kreiranje naloga u toku...');
+
+      const { data, error } = await supabase.auth.signUp({
+        email: emailInput.value.trim(),
+        password: password.value
+      });
+
+      if (error) {
+        showMessage('Greška: ' + error.message);
+        return;
+      }
+
+      showMessage('Uspešna registracija! Proveri email i potvrdi svoj nalog.');
+
+    });
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
   </script>
+
 </body>
 </html>
