@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KV Workout - Body Weight</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #191713;
+        }
+
+        .main-window {
+            width: 100%;
+            max-width: 460px;
+            background: #fff8e9;
+            border: 2px solid #191713;
+            text-align: center;
+        }
+
+        .header {
+            padding: 35px 20px 15px;
+        }
+
+        .brand {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .slogan {
+            margin-top: 12px;
+            font-family: Impact, "Arial Narrow", sans-serif;
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .slogan span {
+            display: inline-block;
+            background: #191713;
+            color: white;
+            padding: 5px 10px;
+            margin-top: 4px;
+        }
+
+        .logo {
+            display: block;
+            width: 250px;
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto 0;
+        }
+
+        .content {
+            padding: 25px 25px 35px;
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 18px;
+        }
+
+        .description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #39352d;
+            margin: 0 0 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .weight-input {
+            width: 100%;
+            max-width: 240px;
+            padding: 15px;
+            border: 2px solid #191713;
+            background: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+        }
+
+        .unit {
+            font-size: 15px;
+            font-weight: bold;
+            margin-left: 7px;
+        }
+
+        .save-button {
+            display: block;
+            width: 100%;
+            max-width: 240px;
+            margin: 25px auto 0;
+            padding: 15px;
+            background: #f4c066;
+            border: 2px solid #191713;
+            color: #191713;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background: #e6ad4c;
+        }
+
+        #status {
+            margin-top: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #39352d;
+        }
+
+        .footer {
+            background: #191713;
+            padding: 18px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #f4c066;
+        }
+
+        .footer-subtitle {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #e9dfca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-window">
+
+        <div class="header">
+
+            <div class="brand">KV WORKOUT</div>
+
+            <div class="slogan">
+                <span>NEVER GIVE UP</span>
+            </div>
+
+            <img
+                class="logo"
+                src="https://mcuhtmzkszuhhyhydivj.supabase.co/storage/v1/object/public/KVLogo.png/KVLogo.png"
+                alt="KV Workout Logo">
+
+        </div>
+
+        <div class="content">
+
+            <h1>Welcome!</h1>
+
+            <p class="description">
+                Your account is almost ready.
+                Enter your body weight to complete
+                your KV Workout profile.
+            </p>
+
+            <label for="weight">YOUR BODY WEIGHT</label>
+
+            <div>
+                <input
+                    type="number"
+                    id="weight"
+                    class="weight-input"
+                    placeholder="80"
+                    min="20"
+                    max="300"
+                    step="0.1">
+                <span class="unit">KG</span>
+            </div>
+
+            <button
+                type="button"
+                class="save-button"
+                id="saveWeight">
+                SAVE WEIGHT
+            </button>
+
+            <div id="status"></div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-title">KV WORKOUT</div>
+            <div class="footer-subtitle">
+                Old School Real Strength
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
