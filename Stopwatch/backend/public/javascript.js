@@ -454,6 +454,7 @@ const translations = {
     noNearbyTrainings: "No trainings found nearby.",
     couldNotGetLocation: "Could not get location: ",
     distance: "Distance:",
+    calories: "Calories:",
     speed: "Speed:",
     time: "Time:",
     routeName: "Route Name",
@@ -495,6 +496,7 @@ const translations = {
     noNearbyTrainings: "Nema treninga u blizini.",
     couldNotGetLocation: "Ne mogu da dobijem lokaciju: ",
     distance: "Rastojanje:",
+    calories: "Kalorije:",  
     speed: "Brzina:",
     time: "Vreme",
        routeDetailsPopup: {
@@ -716,6 +718,12 @@ function updateInterfaceLanguage() {
   timer.innerText = translations[currentLanguage].timerLabel;
 
   input.placeholder = currentLanguage === "en" ? "HH:MM:SS" : "SS:MM:HH";
+
+      const caloriesLabel = document.querySelector("#calories strong");
+
+  if (caloriesLabel) {
+    caloriesLabel.textContent = translations[currentLanguage].calories;
+  }
 
   startRouteButton.innerText = currentLanguage === "en" ? "Start Route" : "Pokreni rutu";
   stopRouteButton.innerText = currentLanguage === "en" ? "Stop Route" : "Zaustavi rutu";
