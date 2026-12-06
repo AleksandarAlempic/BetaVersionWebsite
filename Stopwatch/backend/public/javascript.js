@@ -41,6 +41,106 @@ if (!session) {
 
 console.log("✅ Authenticated user:", session.user.id);
 
+// ======================================
+// KV FIT - CALORIES CALCULATION
+// ======================================
+
+let userWeightKg = null;
+let totalCalories = 0;
+
+// Učitavanje težine prijavljenog korisnika
+async function loadUserWeight() {
+    const { data, error } = await supabase
+        .from("user_weights")
+        .select("weight_kg")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Weight loading error:", error);
+        throw error;
+    }
+
+    if (!data || !Number.isFinite(Number(data.weight_kg)) ||
+        Number(data.weight_kg) <= 0) {
+        throw new Error("Korisnik nema ispravnu unetu težinu.");
+    }
+
+    userWeightKg = Number(data.weight_kg);
+
+    console.log("User weight:", userWeightKg, "kg");
+}
+
+// MET procena prema brzini
+function getMET(speedKmh) {
+    if (speedKmh < 3) return 2.0;
+    if (speedKmh < 4) return 2.8;
+    if (speedKmh < 5) return 3.5;
+    if (speedKmh < 6) return 4.3;
+    if (speedKmh < 7) return 5.0;
+    if (speedKmh < 8) return 6.0;
+    if (speedKmh < 9) return 7.0;
+    if (speedKmh < 10) return 8.3;
+    return 9.8;
+}
+
+// Obračun aktivnih kalorija
+function calculateCalories(speedKmh, durationSeconds) {
+    if (
+        userWeightKg === null ||
+        !Number.isFinite(speedKmh) ||
+        !Number.isFinite(durationSeconds) ||
+        speedKmh < 2 ||
+        durationSeconds <= 0
+    ) {
+        return 0;
+    }
+
+    const met = getMET(speedKmh);
+
+    return (
+        ((met - 1) * 3.5 * userWeightKg / 200) *
+        (durationSeconds / 60)
+    );
+}
+
+// Dodavanje kalorija za jedan validan GPS interval
+function updateCalories(speedKmh, durationSeconds) {
+    if (userWeightKg === null) return totalCalories;
+
+    totalCalories += calculateCalories(speedKmh, durationSeconds);
+
+    const caloriesElement =
+        document.getElementById("caloriesValue");
+
+    if (caloriesElement) {
+        caloriesElement.textContent = totalCalories.toFixed(1);
+    }
+
+    return totalCalories;
+}
+
+// Reset kalorija
+function resetCalories() {
+    totalCalories = 0;
+
+    const caloriesElement =
+        document.getElementById("caloriesValue");
+
+    if (caloriesElement) {
+        caloriesElement.textContent = "0.0";
+    }
+}
+
+// Učitavanje težine pri pokretanju aplikacije
+const weightReady = loadUserWeight().catch(error => {
+    console.error("Calories initialization failed:", error);
+    userWeightKg = null;
+});
+
+
 if (typeof window.startPromoMusic === "function") {
     window.startPromoMusic();
 }
