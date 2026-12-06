@@ -140,6 +140,16 @@ const weightReady = loadUserWeight().catch(error => {
     userWeightKg = null;
 });
 
+// Dostupnost funkcija iz index.html GPS skripte
+window.kvFitWeightReady = weightReady;
+
+window.kvFitUpdateCalories = updateCalories;
+window.kvFitResetCalories = resetCalories;
+
+window.kvFitGetCalories = function () {
+    return totalCalories;
+};
+
 
 if (typeof window.startPromoMusic === "function") {
     window.startPromoMusic();
