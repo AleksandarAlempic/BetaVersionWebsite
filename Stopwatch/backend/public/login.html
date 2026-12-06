@@ -328,7 +328,8 @@
         >
 
         <h1 class="headline" id="page-title">
-          <span>NEVER GIVE UP</span>
+          Predaja je <br>
+          <span>gora od poraza.</span>
         </h1>
 
         <p class="intro">
@@ -409,7 +410,7 @@
 
     const supabase = createClient(
       'https://mcuhtmzkszuhhyhydivj.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInJlZiI6Im1jdWh0bXprc3p1aGh5aHlkaXZqIiwiaWF0IjoxNzQzOTUyMzAyLCJleHAiOjIwNTk1MjgzMDJ9.UYL-lVnxir4WBpbU-MWRwP1jAl7S21S-z_mVwUgt8xE'
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJtY3VodG16a3N6dWh5aHloeWRpdmpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM5NTIzMDIsImV4cCI6MjA1OTUyODMwMn0.UYL-lVnxir4WBpbU-MWRwP1jAl7S21S-z_mVwUgt8xE'
     );
 
     toggle.addEventListener('click', () => {
@@ -452,28 +453,7 @@
 
       showMessage('Uspešno ste prijavljeni!');
 
-      // CHECK USER WEIGHT
-
-      const { data: weightData, error: weightError } = await supabase
-        .from('user_weights')
-        .select('id')
-        .eq('user_id', data.user.id)
-        .limit(1)
-        .maybeSingle();
-
-      if (weightError) {
-        console.error('Weight check error:', weightError);
-        showMessage('Greška pri proveri težine: ' + weightError.message);
-        return;
-      }
-
-      // REDIRECT
-
-      if (!weightData) {
-        window.location.href = '/weight.html';
-      } else {
-        window.location.href = '/';
-      }
+      window.location.href = '/weight.html';
 
     });
 
