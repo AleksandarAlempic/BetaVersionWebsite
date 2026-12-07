@@ -2280,166 +2280,149 @@ const trainingPageSize = 8;
 let trainingPopupMode = "add";
 
 
+
 function showAllTrainings(group, marker) {
 
+    let html = "";
 
-  let html = `
-    <b>🏋️ Svi treninzi (${group.trainings.length})</b>
-    <br><br>
-  `;
+    const sortedTrainings = group.trainings
+        .slice()
+        .sort(
+            (a, b) =>
+                new Date(b.created_at) -
+                new Date(a.created_at)
+        );
 
+    const start =
+        (trainingCurrentPage - 1) * trainingPageSize;
 
-
-  const sortedTrainings = group.trainings
-    .slice()
-    .sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
-
-
-
-  const start = (trainingCurrentPage - 1) * trainingPageSize;
-
-  const end = start + trainingPageSize;
+    const end = start + trainingPageSize;
 
 
+    // =============================================
+    // TRENING LISTA
+    // =============================================
 
-  sortedTrainings
-    .slice(start, end)
-    .forEach(t => {
+    sortedTrainings
+        .slice(start, end)
+        .forEach(t => {
 
+            html += `
 
-      html += `
+                <div
+                    class="training-item"
+                    data-id="${t.id}"
+                    style="cursor:pointer;"
+                >
 
-        <div class="training-item" data-id="${t.id}">
+                    <b>${t.trainingName || "Training"}</b><br>
 
-          <b>${t.trainingName || "Training"}</b><br>
+                    ⏱ ${t.duration || 0} min
 
-          ⏱ ${t.duration || 0} min
+                </div>
 
-        </div>
+                <hr>
 
-        <hr>
+            `;
 
-      `;
-
-
-    });
-
-
-
-  // ================= PAGINATION =================
-
-
-  const totalPages = Math.ceil(
-    group.trainings.length / trainingPageSize
-  );
+        });
 
 
-  if (totalPages > 1) {
+    // =============================================
+    // PAGINACIJA
+    // =============================================
+
+    const totalPages = Math.ceil(
+        group.trainings.length / trainingPageSize
+    );
 
 
-    html += `<div class="pagination">`;
+    if (totalPages > 1) {
 
+        html += `<div class="pagination">`;
 
-    for (let i = 1; i <= totalPages; i++) {
+        for (let i = 1; i <= totalPages; i++) {
 
+            html += `
 
-      html += `
+                <button
+                    class="pageButton"
+                    data-page="${i}"
+                >
 
-        <button class="pageButton" data-page="${i}">
+                    ${i}
 
-          ${i}
+                </button>
 
-        </button>
+            `;
 
-      `;
+        }
 
+        html += `</div>`;
 
     }
 
 
-    html += `</div>`;
+    // =============================================
+    // OTVORI REGULARNI KV FIT POPUP
+    // =============================================
 
-  }
+    const itemsElement = openMapGroupListPopup(
+        `🏋️ Svi treninzi (${group.trainings.length})`,
+        html
+    );
 
-
-
-  marker.setPopupContent(html);
-
-  marker.openPopup();
-
-
-
-  // ================= EVENT LISTENERS =================
+    if (!itemsElement) return;
 
 
-  setTimeout(() => {
+    // =============================================
+    // PAGINATION BUTTONS
+    // =============================================
 
+    const buttons =
+        itemsElement.querySelectorAll(".pageButton");
 
-    const popup = marker.getPopup()
-      .getElement();
+    buttons.forEach(button => {
 
+        button.addEventListener("click", () => {
 
+            trainingCurrentPage = Number(
+                button.dataset.page
+            );
 
-    // PAGE BUTTONS
+            showAllTrainings(group, marker);
 
-    const buttons = popup
-      ?.querySelectorAll(".pageButton");
-
-
-    buttons?.forEach(button => {
-
-
-      button.addEventListener("click", () => {
-
-
-        trainingCurrentPage = Number(
-          button.dataset.page
-        );
-
-
-        showAllTrainings(group, marker);
-
-
-      });
-
+        });
 
     });
 
 
+    // =============================================
+    // KLIK NA TRENING
+    // =============================================
 
- // TRAINING CLICK
+    const trainingItems =
+        itemsElement.querySelectorAll(".training-item");
 
-const trainingItems = popup
-  ?.querySelectorAll(".training-item");
+    trainingItems.forEach(item => {
 
+        item.addEventListener("click", () => {
 
-trainingItems?.forEach(item => {
+            const trainingId = item.dataset.id;
 
-  item.addEventListener("click", () => {
+            const training = group.trainings.find(
+                t => t.id == trainingId
+            );
 
+            if (!training) return;
 
-    const trainingId = item.dataset.id;
+            closeMapGroupList();
 
+            openTrainingPopup(training);
 
-    const training = group.trainings.find(
-      t => t.id == trainingId
-    );
+        });
 
-openTrainingPopup(training);
-    // console.log(
-    //   "Selected training:",
-    //   training
-    // );
-
-
-  });
-
-});
-
-
-
-  }, 0);
-
+    });
 
 }
 
@@ -2675,124 +2658,146 @@ if (group.trainings.length <= 6) {
   // ==========================
   // VIŠE OD 6 TRENINGA
   // ==========================
-  else {
 
+else {
 
     const marker = L.marker(
-      [group.latitude, group.longitude],
-      {
-        icon: dumbbellIcon
-      }
+        [group.latitude, group.longitude],
+        {
+            icon: dumbbellIcon
+        }
     );
-
 
     marker.options.trainingGroup = group;
 
-
-    marker.addTo(map).bindPopup(`
-      <b>🏋️ Treninzi</b><br>
-      Ukupno: ${group.trainings.length}<br><br>
-      Klikni za poslednjih 6 treninga
-    `);
+    marker.addTo(map);
 
 
     marker.on("click", () => {
 
-      const lastSix = group.trainings
-        .slice()
-        .sort((a,b) => new Date(b.created_at) - new Date(a.created_at))
-        .slice(0,6);
+        // =========================================
+        // POSLEDNJIH 6 TRENINGA
+        // =========================================
+
+        const lastSix = group.trainings
+            .slice()
+            .sort(
+                (a, b) =>
+                    new Date(b.created_at) -
+                    new Date(a.created_at)
+            )
+            .slice(0, 6);
 
 
-      let html = `<b>🏋️ Poslednjih 6 treninga</b><br><br>`;
+        let html = "";
 
 
-     lastSix.forEach(t => {
+        lastSix.forEach(t => {
 
-  html += `
+            html += `
 
-    <div class="training-item" data-id="${t.id}">
+                <div
+                    class="training-item"
+                    data-id="${t.id}"
+                    style="cursor:pointer;"
+                >
 
-      <b>${t.trainingName || "Training"}</b><br>
+                    <b>${t.trainingName || "Training"}</b><br>
 
-      ⏱ ${t.duration || 0} min
+                    ⏱ ${t.duration || 0} min
 
-    </div>
+                </div>
 
-    <hr>
+                <hr>
 
-  `;
+            `;
 
-});
-
-
-    html += `
-    <div id="showAllContainer">
-        <button class="buttonCenter">
-            Prikaži svih ${group.trainings.length}
-        </button>
-    </div>
-`;
-
-
-      marker.setPopupContent(html);
-      marker.openPopup();
-
-      setTimeout(() => {
-
-  const popup = marker.getPopup()
-      .getElement();
-
-
-  const trainingItems = popup
-      ?.querySelectorAll(".training-item");
-
-
-  trainingItems?.forEach(item => {
-
-
-    item.addEventListener("click", () => {
-
-
-      const trainingId = item.dataset.id;
-
-
-      const training = group.trainings.find(
-        t => t.id == trainingId
-      );
-
-
-      openTrainingPopup(training);
-
-
-    });
-
-
-  });
-
-
-}, 0);
-      
-      setTimeout(() => {
-
-    const button = marker.getPopup()
-        .getElement()
-        ?.querySelector(".buttonCenter");
-
-    if (button) {
-        button.addEventListener("click", () => {
-            showAllTrainings(group, marker);
         });
-    }
 
-}, 0);
-       
+
+        // =========================================
+        // PRIKAŽI SVE
+        // =========================================
+
+        html += `
+
+            <div id="showAllContainer">
+
+                <button class="buttonCenter">
+
+                    Prikaži svih ${group.trainings.length}
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        // =========================================
+        // OTVORI REGULARNI KV FIT POPUP
+        // =========================================
+
+        const itemsElement = openMapGroupListPopup(
+            "🏋️ Poslednjih 6 treninga",
+            html
+        );
+
+        if (!itemsElement) return;
+
+
+        // =========================================
+        // KLIK NA TRENING
+        // =========================================
+
+        itemsElement
+            .querySelectorAll(".training-item")
+            .forEach(item => {
+
+                item.addEventListener("click", () => {
+
+                    const trainingId = item.dataset.id;
+
+                    const training = group.trainings.find(
+                        t => t.id == trainingId
+                    );
+
+                    if (!training) return;
+
+                    closeMapGroupList();
+
+                    openTrainingPopup(training);
+
+                });
+
+            });
+
+
+        // =========================================
+        // PRIKAŽI SVE TRENINGE
+        // =========================================
+
+        const button =
+            itemsElement.querySelector(".buttonCenter");
+
+        if (button) {
+
+            button.addEventListener("click", () => {
+
+                trainingCurrentPage = 1;
+
+                showAllTrainings(group, marker);
+
+            });
+
+        }
+
     });
 
 
     window.currentTrainingMarkers.push(marker);
 
-  }
+}
 
 });
 
@@ -4545,7 +4550,7 @@ trainingGroups.forEach(group => {
     }
 
 
-    // =================================================
+     // =================================================
     // 7+ TRAININGS
     // =================================================
 
@@ -4563,9 +4568,7 @@ trainingGroups.forEach(group => {
 
         marker.options.trainingGroup = group;
 
-        marker.addTo(map).bindPopup("", {
-            className: "largeTrainingPopup"
-        });
+        marker.addTo(map);
 
 
         marker.on("click", () => {
@@ -4591,10 +4594,7 @@ trainingGroups.forEach(group => {
                     .slice(0, 6);
 
 
-            let html = `
-                <b>🏋️ Poslednjih 6 treninga</b>
-                <br><br>
-            `;
+            let html = "";
 
 
             lastSix.forEach(training => {
@@ -4631,7 +4631,7 @@ trainingGroups.forEach(group => {
 
 
             // =========================================
-            // PRIKAŽI SVE
+            // PRIKAŽI SVE TRENINGE
             // =========================================
 
             html += `
@@ -4649,84 +4649,67 @@ trainingGroups.forEach(group => {
             `;
 
 
-            marker.setPopupContent(html);
+            // =========================================
+            // OTVORI REGULARNI KV FIT POPUP
+            // =========================================
 
-            marker.openPopup();
+            const itemsElement = openMapGroupListPopup(
+                "🏋️ Poslednjih 6 treninga",
+                html
+            );
 
-
-            setTimeout(() => {
-
-                const popup =
-                    marker
-                        .getPopup()
-                        ?.getElement();
-
-
-                if (!popup) return;
+            if (!itemsElement) return;
 
 
-                // =====================================
-                // KLIK NA POJEDINAČNI TRENING
-                // =====================================
+            // =========================================
+            // KLIK NA POJEDINAČNI TRENING
+            // =========================================
 
-                popup
-                    .querySelectorAll(".training-item")
-                    .forEach(item => {
+            itemsElement
+                .querySelectorAll(".training-item")
+                .forEach(item => {
 
-                        item.addEventListener(
-                            "click",
-                            () => {
+                    item.addEventListener("click", () => {
 
-                                const trainingId =
-                                    item.dataset.id;
+                        const trainingId = item.dataset.id;
 
+                        const training =
+                            group.trainings.find(
+                                t => t.id == trainingId
+                            );
 
-                                const training =
-                                    group.trainings.find(
-                                        t =>
-                                            t.id == trainingId
-                                    );
+                        if (!training) return;
 
+                        closeMapGroupList();
 
-                                if (!training) return;
-
-                                openTrainingPopup(training);
-
-                            }
-                        );
+                        openTrainingPopup(training);
 
                     });
 
+                });
 
-                // =====================================
-                // PRIKAŽI SVE TRENINGE
-                // =====================================
 
-                const button =
-                    popup.querySelector(
-                        ".buttonCenter"
+            // =========================================
+            // PRIKAŽI SVE TRENINGE
+            // =========================================
+
+            const button =
+                itemsElement.querySelector(".buttonCenter");
+
+            if (button) {
+
+                button.addEventListener("click", () => {
+
+                    trainingCurrentPage = 1;
+
+                    showAllTrainings(
+                        group,
+                        marker
                     );
 
+                });
 
-                if (button) {
-
-                    button.addEventListener(
-                        "click",
-                        () => {
-
-                            trainingCurrentPage = 1;
-
-                            showAllTrainings(
-                                group,
-                                marker
-                            );
-
-                        }
-                    );
-
-                }
-
-            }, 0);
+            }
 
         });
 
