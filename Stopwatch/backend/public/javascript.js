@@ -3171,7 +3171,7 @@ shareAppLinkBtn.addEventListener("click", async () => {
         }
 
     }
-
+}); // ZATVARA shareAppLinkBtn.addEventListener
 
 // Zatvaranje popup-a
 function closeFeedbackPanel() {
