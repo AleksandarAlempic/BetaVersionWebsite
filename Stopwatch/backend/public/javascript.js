@@ -1833,6 +1833,8 @@ async function retrieveNearbyRoutes() {
     longitude = window.lastLng || 19.8220;
   }
 
+    console.log("🔥 GEO READY:", latitude, longitude);
+
   const radius = 35000;
 
   // uklanjanje starih markera
@@ -1864,7 +1866,10 @@ if (window.currentRouteLayers) {
   try {
     // ⚡ FETCH SE UVEK POZIVA → SW → TTL
     const res = await fetch(`/api/routes-nearby?lat=${latitude}&lng=${longitude}&radius=${radius}`);
+       console.log("🔥 FETCH RESPONSE:", res.status);
     const routes = await res.json();
+     
+      console.log("🔥 ROUTES RECEIVED:", routes.length);
 
     if (!Array.isArray(routes) || routes.length === 0) {
       alert(translations[currentLanguage].noNearbyRoutes);
