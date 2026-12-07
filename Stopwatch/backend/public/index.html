@@ -284,6 +284,20 @@ window.map = null;
         display: block !important;
     }
 }
+
+    /* KV FIT - MAP GROUP LIST POPUP */
+
+#mapGroupListPopup .mapGroupListContent {
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#mapGroupListPopup .mapGroupListItems {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 10px;
+}
 </style>
 </head>
         <!-- a -->
@@ -1348,6 +1362,36 @@ window.addEventListener('load', () => {
 
 </div>
             <audio id="radioAudio" preload="none"></audio>
+
+<!-- ================= MAP GROUP LIST - KV FIT POPUP ================= -->
+
+<div id="mapGroupListPopup"
+     class="AddMusicPopupColor popup-overlay"
+     style="display: none;">
+
+    <div class="popup-content addMusicContent mapGroupListContent">
+
+        <button type="button"
+                id="closeMapGroupListPopup"
+                class="popupCloseButton">
+            ×
+        </button>
+
+        <h2 id="mapGroupListTitle" class="h2Youtube"></h2>
+
+        <div id="mapGroupListItems" class="mapGroupListItems">
+        </div>
+
+        <a href="#"
+           id="closeMapGroupListPopupLink"
+           class="popupCloseLink">
+            Close
+        </a>
+
+    </div>
+</div>
+
+            
         </body>
         <script defer src="Data.js"></script>
         <!-- <script defer src="javascript.js"></script> -->
