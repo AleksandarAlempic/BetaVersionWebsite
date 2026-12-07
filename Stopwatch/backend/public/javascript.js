@@ -1800,6 +1800,8 @@ document.getElementById("routeDetailsCloseButton")
 
 
 async function retrieveNearbyRoutes() {
+    console.log("🔥 RETRIEVE NEARBY ROUTES STARTED");
+    
   let latitude, longitude;
 
   try {
