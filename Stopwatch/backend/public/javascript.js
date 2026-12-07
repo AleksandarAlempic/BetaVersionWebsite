@@ -578,6 +578,8 @@ translations.en.feedback = {
   title: "Send Feedback - Share your idea",
   placeholder: "Write your message...",
   send: "Send",
+  shareLink: "Send Link",
+  linkCopied: "App link copied!",
   cancel: "Cancel",
   button: "Feedback"
 };
@@ -585,6 +587,8 @@ translations.en.feedback = {
 translations.sr.feedback = {
   title: "Podeli svoje mišljenje – dodaj svoju ideju",
   placeholder: "Napiši svoju poruku...",
+  shareLink: "Pošalji link",
+  linkCopied: "Link aplikacije je kopiran!",
   send: "Pošalji",
   cancel: "Zatvori",
   button: "Feedback"
@@ -643,6 +647,11 @@ const lastNameInput = document.getElementById("lastName");
   feedbackPopup.querySelector("h3").innerText = t.title;
   feedbackText.placeholder = t.placeholder;
   sendFeedbackBtn.innerText = t.send;
+    const shareButton = document.getElementById("shareAppLinkBtn");
+
+if (shareButton) {
+    shareButton.innerText = t.shareLink;
+}
   closeFeedbackBtn.innerText = t.cancel;
   openFeedbackBtn.innerText = t.button;
 
@@ -3104,6 +3113,7 @@ const btnClose = document.getElementById("closeFeedbackBtn");
 const panel = document.getElementById("feedbackPopup");
 const overlay = document.getElementById("feedbackOverlay");
 const sendBtn = document.getElementById("sendFeedbackBtn");
+const shareAppLinkBtn = document.getElementById("shareAppLinkBtn");
 const textArea = document.getElementById("feedbackText");
 const firstNameInput = document.getElementById("firstName");
 const lastNameInput = document.getElementById("lastName");
@@ -3124,6 +3134,44 @@ btnOpen.addEventListener("click", () => {
     playListBtn.style.display = "none";
     addPlaylistPopup1.style.display = "none";
 });
+
+// ================= SHARE KV FIT LOGIN LINK =================
+
+shareAppLinkBtn.addEventListener("click", async () => {
+
+    const appUrl = "https://betaversionwebsite.onrender.com/login.html";
+
+    const shareData = {
+        title: "KV Workout",
+        text: "Isprobaj KV Workout i počni da pratiš svoje treninge!",
+        url: appUrl
+    };
+
+    try {
+        if (navigator.share) {
+
+            await navigator.share(shareData);
+
+        } else if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(appUrl);
+
+            alert(translations[currentLanguage].feedback.linkCopied);
+
+        } else {
+
+            window.prompt("Copy KV Fit link:", appUrl);
+
+        }
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+            console.error("Sharing failed:", error);
+        }
+
+    }
+
 
 // Zatvaranje popup-a
 function closeFeedbackPanel() {
