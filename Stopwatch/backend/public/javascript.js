@@ -1283,6 +1283,67 @@ function openCurrentRouteDetails() {
 
   openRouteDetailsPopup(currentRouteForDetails);
 }
+
+// ======================================
+// KV FIT - MAP GROUP LIST MODAL
+// ======================================
+
+function openMapGroupListPopup(title, html) {
+
+    const popup = document.getElementById("mapGroupListPopup");
+    const titleElement = document.getElementById("mapGroupListTitle");
+    const itemsElement = document.getElementById("mapGroupListItems");
+
+    if (!popup || !titleElement || !itemsElement) {
+        console.error("Map Group List Popup elements not found.");
+        return null;
+    }
+
+    titleElement.textContent = title;
+    itemsElement.innerHTML = html;
+
+    popup.style.display = "flex";
+
+    return itemsElement;
+}
+
+
+// ======================================
+// ZATVARANJE MODALA
+// ======================================
+
+const closeMapGroupListButton =
+    document.getElementById("closeMapGroupListPopup");
+
+const closeMapGroupListLink =
+    document.getElementById("closeMapGroupListPopupLink");
+
+const mapGroupListPopup =
+    document.getElementById("mapGroupListPopup");
+
+
+function closeMapGroupList() {
+
+    if (mapGroupListPopup) {
+        mapGroupListPopup.style.display = "none";
+    }
+}
+
+
+if (closeMapGroupListButton) {
+    closeMapGroupListButton.addEventListener("click", closeMapGroupList);
+}
+
+if (closeMapGroupListLink) {
+
+    closeMapGroupListLink.addEventListener("click", (event) => {
+
+        event.preventDefault();
+        closeMapGroupList();
+
+    });
+}
+
 // =================== SHOW ALL ROUTES ===================
 
 function showAllRoutes(group, marker) {
