@@ -1,7 +1,7 @@
 {
   "name": "KingsVillage Fit",
   "short_name": "KingsVillage Fit",
-  "start_url": "/index.html",
+  "start_url": "/login.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
