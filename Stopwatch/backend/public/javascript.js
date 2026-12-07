@@ -578,7 +578,7 @@ translations.en.feedback = {
   title: "Send Feedback - Share your idea",
   placeholder: "Write your message...",
   send: "Send",
-  shareLink: "Send Link",
+  shareLink: "Share Link",
   linkCopied: "App link copied!",
   cancel: "Cancel",
   button: "Feedback"
@@ -587,7 +587,7 @@ translations.en.feedback = {
 translations.sr.feedback = {
   title: "Podeli svoje mišljenje – dodaj svoju ideju",
   placeholder: "Napiši svoju poruku...",
-  shareLink: "Pošalji link",
+  shareLink: "Podeli link",
   linkCopied: "Link aplikacije je kopiran!",
   send: "Pošalji",
   cancel: "Zatvori",
