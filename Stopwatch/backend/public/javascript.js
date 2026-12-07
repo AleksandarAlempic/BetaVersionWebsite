@@ -1283,197 +1283,140 @@ function openCurrentRouteDetails() {
 
   openRouteDetailsPopup(currentRouteForDetails);
 }
-
 // =================== SHOW ALL ROUTES ===================
 
 function showAllRoutes(group, marker) {
 
-  let html = `
+    let html = "";
 
-    <b>🏃‍♂️ Sve rute (${group.routes.length})</b>
+    const sortedRoutes = group.routes
+        .slice()
+        .sort((a, b) =>
+            new Date(b.created_at) -
+            new Date(a.created_at)
+        );
 
-    <br><br>
+    const start =
+        (routeCurrentPage - 1) * routePageSize;
 
-  `;
+    const end =
+        start + routePageSize;
 
+    sortedRoutes
+        .slice(start, end)
+        .forEach(route => {
 
-  const sortedRoutes = group.routes
-    .slice()
-    .sort((a, b) =>
-      new Date(b.created_at) -
-      new Date(a.created_at)
+            html += `
+                <div
+                    class="route-item"
+                    data-id="${route.id}"
+                    style="cursor:pointer;"
+                >
+                    <b>
+                        ${route.routeName ||
+                            translations[currentLanguage].unnamedRoute}
+                    </b>
+
+                    <br>
+
+                    🧭
+                    ${Number(route.distance).toFixed(2)} km
+                </div>
+
+                <hr>
+            `;
+        });
+
+    // ================= PAGINATION =================
+
+    const totalPages = Math.ceil(
+        group.routes.length / routePageSize
     );
 
+    if (totalPages > 1) {
 
-  const start =
-    (routeCurrentPage - 1) * routePageSize;
+        html += `<div class="pagination">`;
 
+        for (let i = 1; i <= totalPages; i++) {
 
-  const end =
-    start + routePageSize;
+            html += `
+                <button
+                    class="routePageButton"
+                    data-page="${i}"
+                >
+                    ${i}
+                </button>
+            `;
+        }
 
-
-  sortedRoutes
-    .slice(start, end)
-    .forEach(route => {
-
-      html += `
-
-        <div
-          class="route-item"
-          data-id="${route.id}"
-          style="cursor:pointer;"
-        >
-
-          <b>
-            ${route.routeName ||
-              translations[currentLanguage].unnamedRoute}
-          </b>
-
-          <br>
-
-          🧭
-          ${Number(route.distance).toFixed(2)} km
-
-
-        </div>
-
-        <hr>
-
-      `;
-
-    });
-
-
-  // ================= PAGINATION =================
-
-  const totalPages = Math.ceil(
-    group.routes.length / routePageSize
-  );
-
-
-  if (totalPages > 1) {
-
-    html += `<div class="pagination">`;
-
-    for (let i = 1; i <= totalPages; i++) {
-
-      html += `
-
-        <button
-          class="routePageButton"
-          data-page="${i}"
-        >
-          ${i}
-        </button>
-
-      `;
-
+        html += `</div>`;
     }
 
-    html += `</div>`;
+    // ================= OPEN KV FIT MODAL =================
 
-  }
+    const itemsElement = openMapGroupListPopup(
+        `🏃‍♂️ Sve rute (${group.routes.length})`,
+        html
+    );
 
+    if (!itemsElement) return;
 
-  marker.setPopupContent(html);
-  marker.openPopup();
+    // ================= PAGE BUTTONS =================
 
+    itemsElement
+        .querySelectorAll(".routePageButton")
+        .forEach(button => {
 
-  // ================= EVENT LISTENERS =================
+            button.addEventListener("click", () => {
 
-  setTimeout(() => {
+                routeCurrentPage =
+                    Number(button.dataset.page);
 
-    const popup =
-      marker.getPopup()?.getElement();
+                showAllRoutes(group, marker);
 
-
-    if (!popup) return;
-
-
-    // PAGE BUTTONS
-
-    popup
-      .querySelectorAll(".routePageButton")
-      .forEach(button => {
-
-        button.addEventListener("click", () => {
-
-          routeCurrentPage =
-            Number(button.dataset.page);
-
-          showAllRoutes(group, marker);
-
+            });
         });
 
-      });
+    // ================= ROUTE ITEMS =================
 
+    itemsElement
+        .querySelectorAll(".route-item")
+        .forEach(item => {
 
-    // ROUTE ITEMS
+            item.addEventListener("click", () => {
 
-    popup
-      .querySelectorAll(".route-item")
-      .forEach(item => {
+                const routeId = item.dataset.id;
 
-        item.addEventListener("click", () => {
+                const route = group.routes.find(
+                    r => r.id == routeId
+                );
 
-          const routeId =
-            item.dataset.id;
+                if (!route) return;
 
+                const polyline = route._routePolyline;
 
-          const route =
-            group.routes.find(
-              r => r.id == routeId
-            );
+                if (polyline) {
+                    selectRoutePolyline(polyline);
+                }
 
+                const coords = JSON.parse(route.polyline);
 
-          if (!route) return;
+                if (coords.length) {
 
+                    closeMapGroupList();
 
-          // pronađi polyline
-
-          const polyline =
-            route._routePolyline;
-
-
-          if (polyline) {
-
-            selectRoutePolyline(
-              polyline
-            );
-
-          }
-
-
-          // prikaži Route popup na početku rute
-
-          const coords =
-            JSON.parse(route.polyline);
-
-
-          if (coords.length) {
-
-L.popup({ className: 'routePopup' })
-
-              .setLatLng([
-                coords[0].lat,
-                coords[0].lng
-              ])
-
-              .setContent(
-                getRoutePopupContent(route)
-              )
-
-              .openOn(map);
-
-          }
-
+                    L.popup({ className: 'routePopup' })
+                        .setLatLng([
+                            coords[0].lat,
+                            coords[0].lng
+                        ])
+                        .setContent(
+                            getRoutePopupContent(route)
+                        )
+                        .openOn(map);
+                }
+            });
         });
-
-      });
-
-  }, 0);
-
 }
 
 // =================== CREATE DYNAMIC ROUTE MARKER ===================
@@ -2057,151 +2000,127 @@ routeGroups.forEach(group => {
 
   }
 
-  // =========================
-  // 7+ RUTA
-  // =========================
-  else {
+
+// =========================
+// 7+ RUTA
+// =========================
+else {
 
     const marker = L.marker(
-      [group.latitude, group.longitude],
-      {
-       icon: createRouteMarkerIcon(group.routes.length)
-      }
+        [group.latitude, group.longitude],
+        {
+            icon: createRouteMarkerIcon(group.routes.length)
+        }
     );
 
     marker.options.routeGroup = group;
 
-    marker.addTo(map).bindPopup('');
+    marker.addTo(map);
 
     marker.on('click', () => {
 
-      console.log(
-        "🔥 ROUTE GROUP CLICKED",
-        group.routes.length
-      );
+        const lastSix = group.routes
+            .slice()
+            .sort((a, b) =>
+                new Date(b.created_at) -
+                new Date(a.created_at)
+            )
+            .slice(0, 6);
 
-      const lastSix = group.routes
-        .slice()
-        .sort(
-          (a, b) =>
-            new Date(b.created_at) -
-            new Date(a.created_at)
-        )
-        .slice(0, 6);
+        let html = "";
 
-      let html = `
-        <b>🏃‍♂️ Poslednjih 6 ruta</b>
-        <br><br>
-      `;
+        lastSix.forEach(route => {
 
-      lastSix.forEach(route => {
+            html += `
+                <div
+                    class="route-item"
+                    data-id="${route.id}"
+                    style="cursor:pointer;"
+                >
+                    <b>
+                        ${route.routeName ||
+                            translations[currentLanguage].unnamedRoute}
+                    </b>
+                    <br>
+                    🧭 ${Number(route.distance).toFixed(2)} km
+                </div>
+                <hr>
+            `;
+        });
 
         html += `
-          <div
-            class="route-item"
-            data-id="${route.id}"
-            style="cursor:pointer;"
-          >
-            <b>
-              ${route.routeName ||
-                translations[currentLanguage].unnamedRoute}
-            </b>
-            <br>
-            🧭 ${Number(route.distance).toFixed(2)} km
-          </div>
-          <hr>
+            <div id="showAllRoutesContainer">
+                <button class="buttonCenter">
+                    Prikaži svih ${group.routes.length}
+                </button>
+            </div>
         `;
 
-      });
+        // PRVI KV FIT POPUP - POSLEDNJIH 6 RUTA
 
-      html += `
-        <div id="showAllRoutesContainer">
-          <button class="buttonCenter">
-            Prikaži svih ${group.routes.length}
-          </button>
-        </div>
-      `;
+        const itemsElement = openMapGroupListPopup(
+            "🏃‍♂️ Poslednjih 6 ruta",
+            html
+        );
 
-      marker.setPopupContent(html);
-      marker.openPopup();
+        if (!itemsElement) return;
 
-      setTimeout(() => {
+        // KLIK NA RUTU
 
-        const popup =
-          marker.getPopup()?.getElement();
+        itemsElement
+            .querySelectorAll('.route-item')
+            .forEach(item => {
 
-        if (!popup) return;
+                item.addEventListener('click', () => {
 
-        popup
-          .querySelectorAll('.route-item')
-          .forEach(item => {
+                    const route = group.routes.find(
+                        r => r.id == item.dataset.id
+                    );
 
-            item.addEventListener('click', () => {
+                    if (!route) return;
 
-              const routeId = item.dataset.id;
+                    if (route._routePolyline) {
+                        selectRoutePolyline(route._routePolyline);
+                    }
 
-              const route =
-                group.routes.find(
-                  r => r.id == routeId
-                );
+                    const coords = JSON.parse(route.polyline);
 
-              if (!route) return;
+                    if (coords.length) {
 
-              // Selektuj poliliniju
-              if (route._routePolyline) {
+                        closeMapGroupList();
 
-                selectRoutePolyline(
-                  route._routePolyline
-                );
-
-              }
-
-              // Otvori detalje rute
-              const coords =
-                JSON.parse(route.polyline);
-
-              if (coords.length) {
-
-                L.popup({
-                  className: 'routePopup'
-                })
-                  .setLatLng([
-                    coords[0].lat,
-                    coords[0].lng
-                  ])
-                  .setContent(
-                    getRoutePopupContent(route)
-                  )
-                  .openOn(map);
-
-              }
-
+                        L.popup({
+                            className: 'routePopup'
+                        })
+                            .setLatLng([
+                                coords[0].lat,
+                                coords[0].lng
+                            ])
+                            .setContent(getRoutePopupContent(route))
+                            .openOn(map);
+                    }
+                });
             });
 
-          });
+        // DUGME - DRUGI KV FIT POPUP SA PAGINACIJOM
 
-        const button =
-          popup.querySelector('.buttonCenter');
+        const button = itemsElement.querySelector('.buttonCenter');
 
         if (button) {
 
-          button.addEventListener('click', () => {
+            button.addEventListener('click', () => {
 
-            routeCurrentPage = 1;
+                routeCurrentPage = 1;
 
-            showAllRoutes(group, marker);
+                showAllRoutes(group, marker);
 
-          });
-
+            });
         }
-
-      }, 0);
-
     });
 
     window.currentRouteMarkers.push(marker);
 
-  }
+}
 
 });
 
@@ -5023,244 +4942,160 @@ retrieveMyRoutesButton.addEventListener("click", async () => {
             }
 
 
-            // =================================================
-            // 7+ RUTA
-            // =================================================
 
-            else {
+       // =================================================
+// 7+ RUTA
+// =================================================
 
-                const marker = L.marker(
+else {
 
-                    [
-                        group.latitude,
-                        group.longitude
-                    ],
+    const marker = L.marker(
+        [
+            group.latitude,
+            group.longitude
+        ],
+        {
+            icon: createRouteMarkerIcon(
+                group.routes.length
+            )
+        }
+    );
 
-                    {
-                        icon: createRouteMarkerIcon(
-                            group.routes.length
-                        )
-                    }
+    marker.options.routeGroup = group;
 
-                );
+    marker.addTo(map);
 
+    // =============================================
+    // Klik na marker → PRVI KV FIT POPUP
+    // Poslednjih 6 ruta
+    // =============================================
 
-                marker.options.routeGroup = group;
+    marker.on("click", () => {
 
+        console.log(
+            "🔥 MY ROUTE GROUP CLICKED",
+            group.routes.length
+        );
 
-                 marker.addTo(map).bindPopup("", {
-        className: "largeTrainingPopup"
-    });
+        const lastSix = group.routes
+            .slice()
+            .sort(
+                (a, b) =>
+                    new Date(b.created_at) -
+                    new Date(a.created_at)
+            )
+            .slice(0, 6);
 
+        let html = "";
 
-                // =============================================
-                // Klik na marker
-                // =============================================
+        lastSix.forEach(route => {
 
-                marker.on("click", () => {
+            html += `
+                <div
+                    class="route-item"
+                    data-id="${route.id}"
+                    style="cursor:pointer;"
+                >
+                    <b>
+                        ${
+                            route.routeName ||
+                            translations[currentLanguage].unnamedRoute
+                        }
+                    </b>
 
-                    console.log(
-                        "🔥 MY ROUTE GROUP CLICKED",
-                        group.routes.length
+                    <br>
+
+                    🧭 ${
+                        Number(route.distance || 0).toFixed(2)
+                    } km
+                </div>
+
+                <hr>
+            `;
+        });
+
+        html += `
+            <div id="showAllRoutesContainer">
+                <button class="buttonCenter">
+                    Prikaži svih ${group.routes.length}
+                </button>
+            </div>
+        `;
+
+        const itemsElement = openMapGroupListPopup(
+            "🏃‍♂️ Poslednjih 6 ruta",
+            html
+        );
+
+        if (!itemsElement) return;
+
+        // =============================================
+        // Klik na pojedinačnu rutu
+        // =============================================
+
+        itemsElement
+            .querySelectorAll(".route-item")
+            .forEach(item => {
+
+                item.addEventListener("click", () => {
+
+                    const route = group.routes.find(
+                        r => r.id == item.dataset.id
                     );
 
+                    if (!route) return;
 
-                    const lastSix =
-                        group.routes
-                            .slice()
-                            .sort(
-                                (a, b) =>
-                                    new Date(b.created_at) -
-                                    new Date(a.created_at)
+                    if (route._routePolyline) {
+
+                        selectRoutePolyline(
+                            route._routePolyline
+                        );
+                    }
+
+                    const coords = JSON.parse(route.polyline);
+
+                    if (coords.length) {
+
+                        closeMapGroupList();
+
+                        L.popup({
+                            className: "routePopup"
+                        })
+                            .setLatLng([
+                                coords[0].lat,
+                                coords[0].lng
+                            ])
+                            .setContent(
+                                getRoutePopupContent(route)
                             )
-                            .slice(0, 6);
-
-
-                    let html = `
-                        <b>🏃‍♂️ Poslednjih 6 ruta</b>
-                        <br><br>
-                    `;
-
-
-                    lastSix.forEach(route => {
-
-                        html += `
-
-                            <div
-                                class="route-item"
-                                data-id="${route.id}"
-                                style="cursor:pointer;"
-                            >
-
-                                <b>
-                                    ${
-                                        route.routeName ||
-                                        translations[currentLanguage]
-                                            .unnamedRoute
-                                    }
-                                </b>
-
-                                <br>
-
-                                🧭 ${
-                                    Number(route.distance || 0)
-                                        .toFixed(2)
-                                } km
-
-                            </div>
-
-                            <hr>
-
-                        `;
-
-                    });
-
-
-                    html += `
-
-                        <div id="showAllRoutesContainer">
-
-                            <button class="buttonCenter">
-
-                                Prikaži svih ${group.routes.length}
-
-                            </button>
-
-                        </div>
-
-                    `;
-
-
-                    marker.setPopupContent(html);
-
-                    marker.openPopup();
-
-
-                    setTimeout(() => {
-
-                        const popup =
-                            marker
-                                .getPopup()
-                                ?.getElement();
-
-
-                        if (!popup) return;
-
-
-                        // =====================================
-                        // Klik na pojedinačnu rutu
-                        // =====================================
-
-                        popup
-                            .querySelectorAll(".route-item")
-                            .forEach(item => {
-
-                                item.addEventListener(
-                                    "click",
-                                    () => {
-
-                                        const routeId =
-                                            item.dataset.id;
-
-
-                                        const route =
-                                            group.routes.find(
-                                                r =>
-                                                    r.id == routeId
-                                            );
-
-
-                                        if (!route) return;
-
-
-                                        // Selektuj poliliniju
-                                        if (
-                                            route._routePolyline
-                                        ) {
-
-                                            selectRoutePolyline(
-                                                route._routePolyline
-                                            );
-
-                                        }
-
-
-                                        // Otvori detalje
-                                        const coords =
-                                            JSON.parse(
-                                                route.polyline
-                                            );
-
-
-                                        if (coords.length) {
-
-                                            L.popup({
-
-                                               className: 'routePopup'
-
-                                            })
-
-                                                .setLatLng([
-
-                                                    coords[0].lat,
-                                                    coords[0].lng
-
-                                                ])
-
-                                                .setContent(
-
-                                                    getRoutePopupContent(
-                                                        route
-                                                    )
-
-                                                )
-
-                                                .openOn(map);
-
-                                        }
-
-                                    }
-                                );
-
-                            });
-
-
-                        // =====================================
-                        // "Prikaži svih N"
-                        // =====================================
-
-                        const button =
-                            popup.querySelector(
-                                ".buttonCenter"
-                            );
-
-
-                        if (button) {
-
-                            button.addEventListener(
-                                "click",
-                                () => {
-
-                                    routeCurrentPage = 1;
-
-                                    showAllRoutes(
-                                        group,
-                                        marker
-                                    );
-
-                                }
-                            );
-
-                        }
-
-                    }, 0);
-
+                            .openOn(map);
+                    }
                 });
+            });
 
+        // =============================================
+        // Klik na "Prikaži svih N"
+        // → DRUGI KV FIT POPUP SA PAGINACIJOM
+        // =============================================
 
-                window.currentRouteMarkers.push(marker);
+        const button =
+            itemsElement.querySelector(".buttonCenter");
 
-            }
+        if (button) {
+
+            button.addEventListener("click", () => {
+
+                routeCurrentPage = 1;
+
+                showAllRoutes(group, marker);
+
+            });
+        }
+    });
+
+    window.currentRouteMarkers.push(marker);
+
+}
 
         });
 
