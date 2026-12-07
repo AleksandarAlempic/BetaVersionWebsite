@@ -1856,16 +1856,37 @@ if (window.currentRouteLayers) {
   window.currentRouteLayers = [];
 }
 
-  // **Dodavanje TTL provere pre slanja FETCH zahteva**
-  if (navigator.serviceWorker) {
-    const swRegistration = await navigator.serviceWorker.ready;
-    // Dodavanje URL sa parametrima za TTL proveru
-    swRegistration.active.postMessage({ type: 'CHECK_TTL', url: `/api/routes-nearby?lat=${latitude}&lng=${longitude}&radius=${radius}` });
-  }
+  // 🔔 TTL trigger - bez blokiranja FETCH-a
 
+  const url = `/api/routes-nearby?lat=${latitude}&lng=${longitude}&radius=${radius}`;
+
+  if (navigator.serviceWorker) {
+
+      if (navigator.serviceWorker.controller) {
+
+          navigator.serviceWorker.controller.postMessage({
+              type: "CHECK_TTL",
+              url
+          });
+
+      } else {
+
+          navigator.serviceWorker.ready.then(() => {
+
+              navigator.serviceWorker.controller?.postMessage({
+                  type: "CHECK_TTL",
+                  url
+              });
+
+          }).catch(err => {
+              console.warn("⚠️ SW READY ERROR:", err);
+          });
+      }
+  }
   try {
     // ⚡ FETCH SE UVEK POZIVA → SW → TTL
-    const res = await fetch(`/api/routes-nearby?lat=${latitude}&lng=${longitude}&radius=${radius}`);
+        console.log("🔥 FETCH STARTED");
+   const res = await fetch(url);
        console.log("🔥 FETCH RESPONSE:", res.status);
     const routes = await res.json();
      
