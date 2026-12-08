@@ -3399,5 +3399,129 @@ display: none;
     font-weight: bold !important;
 }
 
+/* ==========================================
+   KV FIT - MAP GROUP LIST POPUP
+   ========================================== */
 
+#mapGroupListPopup {
+    position: fixed;
+    inset: 0;
+    z-index: 999999999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.73);
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#mapGroupListPopup .mapGroupListContent {
+    width: 90%;
+    max-width: 500px;
+    height: 75vh;
+    max-height: 650px;
+    min-height: 300px;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex;
+    flex-direction: column;
+
+    background: white !important;
+    border: 2px solid black;
+    border-radius: 15px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+#mapGroupListPopup .mapGroupListHeader {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    min-height: 65px;
+    padding: 10px 55px 10px 15px;
+
+    background: #f7cc68;
+    border-bottom: 2px solid black;
+    box-sizing: border-box;
+}
+
+#mapGroupListPopup .mapGroupListHeader h2 {
+    margin: 0;
+    color: black;
+    text-align: center;
+    font-weight: bold;
+}
+
+#mapGroupListPopup .mapGroupListHeader .popupCloseButton {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 38px;
+
+    background: #ddd;
+    color: black;
+    border: 1px solid black;
+    border-radius: 8px;
+
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* WHITE SCROLLABLE CONTENT */
+
+#mapGroupListPopup .mapGroupListItems {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    width: 100%;
+    max-height: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 15px;
+    background: white;
+    color: black;
+
+    box-sizing: border-box;
+}
+
+/* FOOTER */
+
+#mapGroupListPopup .mapGroupListFooter {
+    flex: 0 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 60px;
+    padding: 10px;
+
+    background: #f7cc68;
+    border-top: 2px solid black;
+    box-sizing: border-box;
+}
+
+#mapGroupListPopup .mapGroupListFooter a {
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
 
