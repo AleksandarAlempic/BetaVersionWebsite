@@ -3460,7 +3460,7 @@ display: none;
     color: black;
     text-align: center;
     font-weight: bold;
-    font-size: 40px;
+    font-size: 35px;
 }
 
 #mapGroupListPopup .mapGroupListHeader .popupCloseButton {
@@ -3520,7 +3520,7 @@ display: none;
 
 #mapGroupListPopup .mapGroupListFooter a {
     color: black;
-    font-size: 40px;
+    font-size: 35px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
