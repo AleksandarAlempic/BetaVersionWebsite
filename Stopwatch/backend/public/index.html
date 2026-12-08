@@ -1387,26 +1387,38 @@ window.addEventListener('load', () => {
      class="AddMusicPopupColor popup-overlay"
      style="display: none;">
 
-    <div class="popup-content mapGroupListContent">
+    <div class="popup-content addMusicContent mapGroupListContent">
 
-        <button type="button"
-                id="closeMapGroupListPopup"
-                class="popupCloseButton">
-            ×
-        </button>
+        <!-- HEADER -->
+        <div class="mapGroupListHeader">
 
-        <h2 id="mapGroupListTitle" class="h2Youtube"></h2>
+            <h2 id="mapGroupListTitle"></h2>
 
-        <div id="mapGroupListItems" class="mapGroupListItems">
+            <button type="button"
+                    id="closeMapGroupListPopup"
+                    class="popupCloseButton">
+                ×
+            </button>
+
         </div>
 
-        <a href="#"
-           id="closeMapGroupListPopupLink"
-           class="popupCloseLink">
-            Close
-        </a>
+        <!-- WHITE SCROLLABLE CONTENT -->
+        <div id="mapGroupListItems"
+             class="mapGroupListItems">
+        </div>
+
+        <!-- FOOTER -->
+        <div class="mapGroupListFooter">
+
+            <a href="#"
+               id="closeMapGroupListPopupLink">
+                Close
+            </a>
+
+        </div>
 
     </div>
+
 </div>
 
             
