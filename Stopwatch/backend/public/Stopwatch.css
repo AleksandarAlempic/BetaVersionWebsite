@@ -3447,7 +3447,7 @@ display: none;
 
     position: relative;
 
-    min-height: 65px;
+    min-height: 95px;
     padding: 10px 55px 10px 15px;
 
     background: #f7cc68;
@@ -3460,6 +3460,7 @@ display: none;
     color: black;
     text-align: center;
     font-weight: bold;
+    font-size: 40px;
 }
 
 #mapGroupListPopup .mapGroupListHeader .popupCloseButton {
@@ -3509,7 +3510,7 @@ display: none;
     justify-content: center;
     align-items: center;
 
-    min-height: 60px;
+    min-height: 90px;
     padding: 10px;
 
     background: #f7cc68;
@@ -3519,7 +3520,7 @@ display: none;
 
 #mapGroupListPopup .mapGroupListFooter a {
     color: black;
-    font-size: 20px;
+    font-size: 40px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
