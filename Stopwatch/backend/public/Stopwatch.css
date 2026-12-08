@@ -3411,7 +3411,7 @@ display: none;
     justify-content: center;
     align-items: center;
     background: rgba(0, 0, 0, 0.73);
-    padding: 15px;
+    padding: 0px;
     box-sizing: border-box;
 }
 
