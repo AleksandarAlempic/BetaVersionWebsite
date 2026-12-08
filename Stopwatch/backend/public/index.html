@@ -303,9 +303,10 @@ window.map = null;
 }
 
 #mapGroupListPopup .mapGroupListContent {
-    max-height: 85vh;
+    /* max-height: 85vh; */
     overflow-y: auto;
     box-sizing: border-box;
+    max-height: 500px;
 }
 
 #mapGroupListPopup .mapGroupListItems {
@@ -1385,7 +1386,7 @@ window.addEventListener('load', () => {
      class="AddMusicPopupColor popup-overlay"
      style="display: none;">
 
-    <div class="popup-content addMusicContent mapGroupListContent">
+    <div class="popup-content mapGroupListContent">
 
         <button type="button"
                 id="closeMapGroupListPopup"
