@@ -2222,14 +2222,18 @@ img { max-width: 100%; height: auto; }
     }
 
   .saveButtonTraining{
-    min-width: 150px;
-    min-height: 45px;
-    font-size: large;
-    font-weight: 600;
-    background: white;
-    margin-left: 4%;
-    border-radius: 5%;
-            border: 1px solid;
+     min-width: 150px;
+        min-height: 58px;
+        font-size: 20px;
+        font-weight: 600;
+        color: #222;
+        background: white;
+        margin-left: 4%;
+        border-radius: 5px;
+        border: 1px solid black;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 27px;
   }
 
   .trainingName{
