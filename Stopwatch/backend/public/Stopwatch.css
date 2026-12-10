@@ -3344,7 +3344,7 @@ display: none;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-
+    box-shadow: 0 0 250px 350px rgba(0, 0, 0, 0.85) !important;
     width: 32px !important;
     height: 32px !important;
     padding: 0 !important;
