@@ -292,52 +292,77 @@
 
         // SAVE WEIGHT TO SUPABASE
 
-        saveButton.addEventListener('click', async () => {
+     saveButton.addEventListener('click', async () => {
 
-            if (!currentUser) {
-                showStatus('Please log in first.');
-                return;
-            }
+    if (!currentUser) {
+        showStatus('Please log in first.');
+        return;
+    }
 
-            const weight = Number(weightInput.value);
+    const weight = Number(weightInput.value);
 
-            if (
-                !Number.isFinite(weight) ||
-                weight < 20 ||
-                weight > 300
-            ) {
-                showStatus('Please enter a valid weight between 20 and 300 kg.');
-                return;
-            }
+    if (
+        !Number.isFinite(weight) ||
+        weight < 20 ||
+        weight > 300
+    ) {
+        showStatus('Please enter a valid weight between 20 and 300 kg.');
+        return;
+    }
 
-            saveButton.disabled = true;
-            showStatus('Saving weight...');
+    saveButton.disabled = true;
+    showStatus('Saving weight...');
 
-            const { error } = await supabase
+    try {
+
+        // Check if user already has a weight record
+        const { data: existingWeight, error: fetchError } = await supabase
+            .from('user_weights')
+            .select('user_id')
+            .eq('user_id', currentUser.id)
+            .limit(1)
+            .maybeSingle();
+
+        if (fetchError) throw fetchError;
+
+        let result;
+
+        if (existingWeight) {
+
+            // UPDATE existing weight
+            result = await supabase
+                .from('user_weights')
+                .update({ weight_kg: weight })
+                .eq('user_id', currentUser.id);
+
+        } else {
+
+            // INSERT first weight
+            result = await supabase
                 .from('user_weights')
                 .insert({
                     user_id: currentUser.id,
                     weight_kg: weight
                 });
+        }
 
-            if (error) {
+        if (result.error) throw result.error;
 
-                console.error('Weight saving error:', error);
+        showStatus('Weight successfully saved! (' + weight + ' kg)');
 
-                showStatus('Error saving weight: ' + error.message);
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 1000);
 
-                saveButton.disabled = false;
-                return;
-            }
+    } catch (error) {
 
-            showStatus('Weight successfully saved! (' + weight + ' kg)');
+        console.error('Weight saving error:', error);
 
-saveButton.disabled = true;
+        showStatus('Error saving weight: ' + error.message);
 
-            setTimeout(() => {
-               window.location.href = '/';
-                   }, 1000);
-        });
+        saveButton.disabled = false;
+    }
+});
 
         // INITIALIZE
 
