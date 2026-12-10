@@ -3434,6 +3434,7 @@ display: none;
 
     overflow: hidden;
     box-sizing: border-box;
+        box-shadow: 0 0 250px 350px rgba(0, 0, 0, 0.85) !important;
 }
 
 /* HEADER */
