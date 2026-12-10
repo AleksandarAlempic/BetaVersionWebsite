@@ -1735,8 +1735,14 @@ function openRouteDetailsPopup(route) {
 
     // ================= ROUTE DATA =================
 
+    document.getElementById("detailsCaloriesLabel").textContent =
+    translations[currentLanguage].calories;
+
     document.getElementById("detailsUsername").textContent =
         username;
+
+    document.getElementById("detailsCaloriesLabel").textContent =
+    translations[currentLanguage].calories;
 
     document.getElementById("detailsSpeed").textContent =
         speed;
