@@ -5255,5 +5255,43 @@ radioDiskImage?.addEventListener('click', () => {
     playBtn.dispatchEvent(new Event('click'));
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById("otherExercisesContainer");
+    const addButton = document.getElementById("addExerciseButton");
+
+    if (!container || !addButton) return;
+
+    addButton.addEventListener("click", function () {
+        const exerciseItem = document.createElement("div");
+        exerciseItem.className = "other-exercise-item";
+
+        exerciseItem.innerHTML = `
+            <input
+                type="text"
+                class="trainingName otherExerciseName"
+                placeholder="Exercise name"
+            >
+
+            <input
+                type="number"
+                class="trainingName otherExerciseReps"
+                placeholder="Repetitions"
+                min="0"
+            >
+
+            <button type="button" class="removeExerciseButton">
+                X
+            </button>
+        `;
+
+        container.appendChild(exerciseItem);
+
+        exerciseItem.querySelector(".removeExerciseButton")
+            .addEventListener("click", function () {
+                exerciseItem.remove();
+            });
+    });
+});
+
 window.saveTraining = saveTraining;
 window.initMap = initMap;
