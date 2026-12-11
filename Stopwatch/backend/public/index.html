@@ -1181,8 +1181,26 @@ async function submitRoute() {
     <input type="number" class="absCount" id="absCount" name="absCount"><br><br>
      <label class="trainingName" for="duration">Duration (min):</label><br>
     <input type="number" id="duration" class="duration" name="duration"><br><br>
-     <label class="trainingName" for="otherExercise">Other Exercise:</label><br>
-    <textarea id="otherExercise"  class="trainingName otherExercise" name="otherExercise"></textarea><br><br>
+     <label class="trainingName">Other Exercises:</label>
+
+<div id="otherExercisesContainer">
+
+  <div class="other-exercise-item">
+    <input
+      type="text"
+      class="trainingName otherExerciseName"
+      placeholder="Exercise name"
+    >
+
+    <input
+      type="number"
+      class="trainingName otherExerciseReps"
+      placeholder="Repetitions"
+      min="0"
+    >
+  </div>
+
+</div>
   </div>
 
   <!-- RIGHT COLUMN -->
