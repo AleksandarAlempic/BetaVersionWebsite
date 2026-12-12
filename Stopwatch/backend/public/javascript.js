@@ -642,13 +642,6 @@ function updateYoutubePopupLanguage() {
   const saveBtn = document.getElementById("saveYoutubeBtn");
   const cancelBtn = document.getElementById("cancelYoutubeBtn");
 
-  // Dugme koje otvara popup
-  const openPopupBtn = document.getElementById("fetchCustomPlaylistButton");
-
-
-
-  
-
   if (title) title.innerText = t.title;
   if (input) input.placeholder = t.placeholder;
   if (saveBtn) saveBtn.innerText = t.save;
@@ -5294,6 +5287,46 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     });
 });
+
+// ================= RESTORE ADD MUSIC & FEEDBACK BUTTONS =================
+
+// ADD MUSIC
+const openPopupBtn = document.getElementById("fetchCustomPlaylistButton");
+
+if (openPopupBtn) {
+    openPopupBtn.addEventListener("click", () => {
+        console.log("Add Music button clicked");
+
+        hideMainButtons();
+
+        const popup = document.getElementById("customPlaylistPopup");
+
+        if (popup) {
+            popup.style.display = "flex";
+        } else {
+            console.error("Add Music popup not found: customPlaylistPopup");
+        }
+    });
+}
+
+// FEEDBACK
+const openFeedbackBtn = document.getElementById("openFeedbackBtn");
+
+if (openFeedbackBtn) {
+    openFeedbackBtn.addEventListener("click", () => {
+        console.log("Feedback button clicked");
+
+        hideMainButtons();
+
+        const popup = document.getElementById("feedbackPopup");
+
+        if (popup) {
+            popup.style.display = "flex";
+        } else {
+            console.error("Feedback popup not found: feedbackPopup");
+        }
+    });
+}
 
 window.saveTraining = saveTraining;
 window.initMap = initMap;
