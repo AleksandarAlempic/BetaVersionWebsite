@@ -3056,12 +3056,12 @@ if (openPopupBtn) {
 
         hideMainButtons();
 
-        const popup = document.getElementById("customPlaylistPopup");
+        const popup = document.getElementById("addMusicPopup");
 
         if (popup) {
             popup.style.display = "flex";
         } else {
-            console.error("Add Music popup not found: customPlaylistPopup");
+            console.error("Add Music popup not found: addMusicPopup");
         }
     });
 }
