@@ -3066,7 +3066,8 @@ if (openPopupBtn) {
     });
 }
 
-// FEEDBACK
+// ================= FEEDBACK BUTTON LISTENER =================
+
 const openFeedbackBtn = document.getElementById("openFeedbackBtn");
 
 if (openFeedbackBtn) {
@@ -3075,12 +3076,15 @@ if (openFeedbackBtn) {
 
         hideMainButtons();
 
-        const popup = document.getElementById("feedbackPopup");
+        const feedbackPopup = document.getElementById("feedbackPopup");
+        const feedbackOverlay = document.getElementById("feedbackOverlay");
 
-        if (popup) {
-            popup.style.display = "flex";
-        } else {
-            console.error("Feedback popup not found: feedbackPopup");
+        if (feedbackPopup) {
+            feedbackPopup.style.display = "block";
+        }
+
+        if (feedbackOverlay) {
+            feedbackOverlay.style.display = "block";
         }
     });
 }
