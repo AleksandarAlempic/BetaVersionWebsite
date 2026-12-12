@@ -864,7 +864,6 @@ const trainingTranslations = {
     pushUpsLabel: "Push Ups",
     pullUpsLabel: "Pull Ups",
     sitUpsLabel: "Sit Ups",
-    sitUpsLabel: "Sit Ups",
     absCountLabel: "Abs",
     durationLabel: "Duration (min)",
     otherExerciseLabel: "Other Exercise",
@@ -888,34 +887,42 @@ const trainingTranslations = {
 };
 
 function updateTrainingPopupLanguage(lang) {
-  document.getElementById("fetchAddTrainingButton").textContent = trainingTranslations[lang].addTrainingButton;
-  document.querySelector('label[for="trainingName"]').textContent = trainingTranslations[lang].trainingNameLabel;
-  document.querySelector('label[for="userName"]').textContent = trainingTranslations[lang].userNameLabel;
-  document.querySelector('label[for="pushUps"]').textContent = trainingTranslations[lang].pushUpsLabel;
-  document.querySelector('label[for="pullUps"]').textContent = trainingTranslations[lang].pullUpsLabel;
-  document.querySelector('label[for="sitUps"]').textContent = trainingTranslations[lang].sitUpsLabel;
-  document.querySelector('label[for="absCount"]').textContent = trainingTranslations[lang].absCountLabel;
-  document.querySelector('label[for="duration"]').textContent = trainingTranslations[lang].durationLabel;
-  document.querySelector('label[for="otherExercise"]').textContent = trainingTranslations[lang].otherExerciseLabel;
-  document.querySelector(".saveButtonTraining").textContent = trainingTranslations[lang].saveButton;
-  document.querySelector(".cancelButtonTraining").textContent = trainingTranslations[lang].cancelButton;
+  const translations = trainingTranslations[lang];
 
+  if (!translations) {
+    console.error("Training translations not found:", lang);
+    return;
+  }
 
-  // =================== TRAINING POPUP TITLE ===================
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+
+    if (element) {
+      element.textContent = value;
+    } else {
+      console.warn("Training popup element not found:", selector);
+    }
+  };
+
+  setText("#fetchAddTrainingButton", translations.addTrainingButton);
+  setText('label[for="trainingName"]', translations.trainingNameLabel);
+  setText('label[for="userName"]', translations.userNameLabel);
+  setText('label[for="pushUps"]', translations.pushUpsLabel);
+  setText('label[for="pullUps"]', translations.pullUpsLabel);
+  setText('label[for="sitUps"]', translations.sitUpsLabel);
+  setText('label[for="absCount"]', translations.absCountLabel);
+  setText('label[for="duration"]', translations.durationLabel);
+  setText('label[for="otherExercise"]', translations.otherExerciseLabel);
+  setText(".saveButtonTraining", translations.saveButton);
+  setText(".cancelButtonTraining", translations.cancelButton);
 
   const title = document.getElementById("trainingPopupTitle");
 
   if (title) {
-
-    if (trainingPopupMode === "view") {
-      title.textContent = trainingTranslations[lang].trainingDetailsTitle;
-    } 
-    else {
-      title.textContent = trainingTranslations[lang].addTrainingButton;
-    }
-
+    title.textContent = trainingPopupMode === "view"
+      ? translations.trainingDetailsTitle
+      : translations.addTrainingButton;
   }
-
 }
 
 // =================== STOPWATCH LOGIC ===================
