@@ -642,6 +642,13 @@ function updateYoutubePopupLanguage() {
   const saveBtn = document.getElementById("saveYoutubeBtn");
   const cancelBtn = document.getElementById("cancelYoutubeBtn");
 
+  // Dugme koje otvara popup
+  const openPopupBtn = document.getElementById("fetchCustomPlaylistButton");
+
+
+
+  
+
   if (title) title.innerText = t.title;
   if (input) input.placeholder = t.placeholder;
   if (saveBtn) saveBtn.innerText = t.save;
@@ -3045,50 +3052,6 @@ window.closePage = function() {
 
 };
 
-// ================= RESTORE ADD MUSIC & FEEDBACK BUTTONS =================
-
-// ADD MUSIC
-const openPopupBtn = document.getElementById("fetchCustomPlaylistButton");
-
-if (openPopupBtn) {
-    openPopupBtn.addEventListener("click", () => {
-        console.log("Add Music button clicked");
-
-        hideMainButtons();
-
-        const popup = document.getElementById("addMusicPopup");
-
-        if (popup) {
-            popup.style.display = "flex";
-        } else {
-            console.error("Add Music popup not found: addMusicPopup");
-        }
-    });
-}
-
-// ================= FEEDBACK BUTTON LISTENER =================
-
-const openFeedbackBtn = document.getElementById("openFeedbackBtn");
-
-if (openFeedbackBtn) {
-    openFeedbackBtn.addEventListener("click", () => {
-        console.log("Feedback button clicked");
-
-        hideMainButtons();
-
-        const feedbackPopup = document.getElementById("feedbackPopup");
-        const feedbackOverlay = document.getElementById("feedbackOverlay");
-
-        if (feedbackPopup) {
-            feedbackPopup.style.display = "block";
-        }
-
-        if (feedbackOverlay) {
-            feedbackOverlay.style.display = "block";
-        }
-    });
-}
-
 // =================== INITIAL LANGUAGE SETUP ===================
 updateInterfaceLanguage();
 updateTrainingPopupLanguage(currentLanguage);
@@ -5331,8 +5294,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     });
 });
-
-
 
 window.saveTraining = saveTraining;
 window.initMap = initMap;
