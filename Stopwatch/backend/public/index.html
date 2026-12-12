@@ -62,7 +62,7 @@
      #addTrainingPopup {
     position: relative;
     overflow: hidden;
-    background-color: #F5E1A8
+    background-color: #F5E1A8;
     box-sizing: border-box;
     min-width: 630px;
     margin-left: 9.95%;
@@ -96,6 +96,14 @@
         inset 0 0 12px rgba(0,0,0,0.55);
     pointer-events: none;
     z-index: 2;
+}
+
+        #addTrainingPopup > button,
+#addTrainingPopup > .close,
+#addTrainingPopup > .close-button,
+#addTrainingPopup > .closePopup {
+    position: relative;
+    z-index: 3;
 }
         
         .music-icon {
