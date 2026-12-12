@@ -2188,19 +2188,19 @@ body{
   }
 
 
-  .addTrainingPopup{
-    max-width: 460px;
-    min-height: 530px;
-    background: #fad000;
-    position: relative;
-    z-index: 1000000000000;
-    margin-left: 63%;
-    border-radius: 3%;
-    margin-top: -37.9%;
-    display: none;
-    box-shadow: 0 0 30px 10px rgba(0, 0, 0, 0.73);
-    /* margin-bottom: 50%;  */
-  }
+     .addTrainingPopup {
+        max-width: 630px;
+        min-height: 650px;
+        background: #f7cc68;
+        position: relative;
+        z-index: 1000000000000;
+        margin-left: 9.95%;
+        border-radius: 3%;
+        margin-top: -150%;
+        display: none;
+        border: 3px solid black;
+        /* margin-bottom: 50%; */
+    }
 
   .saveButtonTraining{
     min-width: 120px;
