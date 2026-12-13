@@ -5302,5 +5302,60 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+document.getElementById("addOtherExerciseBtn").addEventListener("click", function () {
+
+    const list = document.getElementById("otherExercisesList");
+
+    if (!list.querySelector(".other-exercise-header")) {
+        const header = document.createElement("div");
+        header.className = "other-exercise-header";
+        header.style.display = "flex";
+        header.style.gap = "8px";
+        header.style.marginBottom = "5px";
+
+        header.innerHTML = `
+            <div style="flex: 7;">Exercises</div>
+            <div style="flex: 3;">Repetitions</div>
+            <div style="width: 28px;"></div>
+        `;
+
+        list.appendChild(header);
+    }
+
+    const row = document.createElement("div");
+    row.className = "other-exercise-item";
+    row.style.display = "flex";
+    row.style.gap = "8px";
+    row.style.marginBottom = "8px";
+    row.style.alignItems = "center";
+
+    row.innerHTML = `
+        <input type="text"
+               class="trainingName otherExerciseName"
+               placeholder="Exercise"
+               style="flex: 7; min-width: 0;">
+
+        <input type="number"
+               class="trainingName otherExerciseReps"
+               placeholder="Repetitions"
+               min="0"
+               style="flex: 3; min-width: 0;">
+
+        <button type="button"
+                class="removeOtherExercise"
+                style="width: 28px;">X</button>
+    `;
+
+    row.querySelector(".removeOtherExercise").addEventListener("click", function () {
+        row.remove();
+
+        if (!list.querySelector(".other-exercise-item")) {
+            list.querySelector(".other-exercise-header")?.remove();
+        }
+    });
+
+    list.appendChild(row);
+});
+
 window.saveTraining = saveTraining;
 window.initMap = initMap;
