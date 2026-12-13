@@ -5318,13 +5318,13 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
         <input type="text"
                class="trainingName otherExerciseName"
                placeholder="Exercise"
-               style="flex: 1; min-width: 0;">
+               style="flex: 0 0 65%; min-width: 0;">
 
         <input type="number"
                class="trainingName otherExerciseReps"
                placeholder="Repetitions"
                min="0"
-               style="width: 65px; flex: 0 0 65px; min-width: 0;">
+               style="flex: 0 0 22%; min-width: 0;">
 
         <button type="button"
                 class="removeOtherExercise"
