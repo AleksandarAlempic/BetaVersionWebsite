@@ -5283,104 +5283,91 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function updateExerciseView() {
-
         const count = getExerciseCount();
 
-        if (count >= 4) {
-            container.style.overflowY = "auto";
-            container.style.overflowX = "hidden";
-        } else {
-            container.style.overflowY = "hidden";
-        }
+        container.style.overflowY = count > 2 ? "auto" : "hidden";
+        container.style.overflowX = "hidden";
     }
 
     function openExercisesPopup() {
-
         popupList.appendChild(list);
         popup.style.display = "flex";
-
-        updateExerciseView();
     }
 
     function closeExercisesPopup() {
+        const addArea = document.getElementById("addOtherExerciseArea");
 
-        container.insertBefore(list, document.getElementById("addOtherExerciseArea"));
-
+        container.insertBefore(list, addArea);
         popup.style.display = "none";
 
         updateExerciseView();
     }
 
     function addExercise() {
+        const row = document.createElement("div");
+        row.className = "other-exercise-item";
 
-        const exerciseItem = document.createElement("div");
-        exerciseItem.className = "other-exercise-item";
+        row.style.display = "flex";
+        row.style.gap = "3px";
+        row.style.marginBottom = "8px";
+        row.style.alignItems = "center";
+        row.style.width = "100%";
 
-        exerciseItem.style.display = "flex";
-        exerciseItem.style.alignItems = "center";
-        exerciseItem.style.gap = "3px";
-        exerciseItem.style.marginBottom = "8px";
-        exerciseItem.style.width = "100%";
+        row.innerHTML = `
+            <input type="text"
+                   class="trainingName otherExerciseName"
+                   placeholder="Exercise"
+                   style="flex: 0 0 65%; min-width: 0;">
 
-        exerciseItem.innerHTML = `
-            <input
-                type="text"
-                class="trainingName otherExerciseName"
-                placeholder="Exercise"
-                style="flex: 0 0 65%; min-width: 0;"
-            >
+            <input type="number"
+                   class="trainingName otherExerciseReps"
+                   placeholder="Repetitions"
+                   min="0"
+                   style="flex: 0 0 22%; min-width: 0;">
 
-            <input
-                type="number"
-                class="trainingName otherExerciseReps"
-                placeholder="Repetitions"
-                min="0"
-                style="flex: 0 0 22%; min-width: 0;"
-            >
-
-            <button
-                type="button"
-                class="removeOtherExercise"
-                style="
-                    width: 24px;
-                    height: 36px;
-                    flex: 0 0 24px;
-                    padding: 0;
-                    margin: 0;
-                    font-family: Georgia, serif;
-                    font-size: 20px;
-                    font-weight: 900;
-                    line-height: 1;
-                    color: black;
-                    background: transparent;
-                    border: none;
-                    box-shadow: none;
-                    cursor: pointer;
-                ">X</button>
+            <button type="button"
+                    class="removeOtherExercise"
+                    aria-label="Remove exercise"
+                    style="
+                        width: 24px;
+                        height: 36px;
+                        flex: 0 0 24px;
+                        padding: 0;
+                        margin: 0;
+                        font-family: Georgia, serif;
+                        font-size: 20px;
+                        font-weight: 900;
+                        line-height: 1;
+                        color: #000000;
+                        background: transparent;
+                        border: none;
+                        border-radius: 0;
+                        box-shadow: none;
+                        cursor: pointer;
+                    ">X</button>
         `;
 
-        exerciseItem.querySelector(".removeOtherExercise")
-            .addEventListener("click", function () {
-                exerciseItem.remove();
-                updateExerciseView();
-            });
+        row.querySelector(".removeOtherExercise").addEventListener("click", function () {
+            row.remove();
+            updateExerciseView();
+        });
 
-        list.appendChild(exerciseItem);
-
+        list.appendChild(row);
         updateExerciseView();
     }
 
     addButton.addEventListener("click", function () {
 
-        if (getExerciseCount() >= 3) {
+        if (getExerciseCount() >= 2) {
             openExercisesPopup();
+            addExercise();
+        } else {
+            addExercise();
         }
-
-        addExercise();
     });
 
-    container.addEventListener("dblclick", function () {
-        if (getExerciseCount() >= 4) {
+    container.addEventListener("dblclick", function (event) {
+        if (getExerciseCount() > 2 && !popup.contains(event.target)) {
             openExercisesPopup();
         }
     });
@@ -5396,7 +5383,6 @@ document.addEventListener("DOMContentLoaded", function () {
     updateExerciseView();
 
 });
-
 
 window.saveTraining = saveTraining;
 window.initMap = initMap;
