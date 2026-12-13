@@ -1206,32 +1206,80 @@ async function submitRoute() {
      <label class="trainingName">Other Exercises:</label>
 
 <div id="otherExercisesContainer" style="
-        background: white;
+    background: white;
     border: 1px solid #ccc;
     border-radius: 5px;
     padding: 10px;
-        min-height: 140px;
+    min-height: 140px;
     max-height: 250px;
     width: 100%;
     min-width: 589px;
     margin-left: 6%;
     box-sizing: border-box;
+    overflow-y: hidden;
+    cursor: default;
 ">
 
     <div id="otherExercisesList"></div>
 
-    <div style="text-align: center; margin-top: 10px;">
-        <button style = "    
-            margin-top: 20%;
-    min-width: 125px;
-    min-height: 40px;
-    font-size: 25px;
-    font-weight: 700;" 
-            type="button" id="addOtherExerciseBtn">
+    <div id="addOtherExerciseArea" style="text-align: center; margin-top: 10px;">
+        <button
+            style="
+                margin-top: 20%;
+                min-width: 125px;
+                min-height: 40px;
+                font-size: 25px;
+                font-weight: 700;
+            "
+            type="button"
+            id="addOtherExerciseBtn">
             + Add
         </button>
     </div>
 
+</div>
+
+<!-- OTHER EXERCISES POPUP -->
+<div id="otherExercisesPopup" style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+">
+
+    <div style="
+        background: white;
+        width: 600px;
+        max-width: 90%;
+        max-height: 80vh;
+        padding: 20px;
+        border: 3px solid #000;
+        border-radius: 5px;
+        box-sizing: border-box;
+        position: relative;
+    ">
+
+        <h2 style="text-align: center; margin-top: 0;">
+            Other Exercises
+        </h2>
+
+        <div id="otherExercisesPopupList" style="
+            max-height: 55vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 5px;
+        "></div>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <button type="button" id="closeOtherExercisesPopup">
+                Close
+            </button>
+        </div>
+
+    </div>
 </div>
   </div>
 
