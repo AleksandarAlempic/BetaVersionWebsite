@@ -5309,7 +5309,7 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
     const row = document.createElement("div");
     row.className = "other-exercise-item";
     row.style.display = "flex";
-    row.style.gap = "8px";
+    row.style.gap = "6px";
     row.style.marginBottom = "8px";
     row.style.alignItems = "center";
 
@@ -5323,11 +5323,11 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
                class="trainingName otherExerciseReps"
                placeholder="Repetitions"
                min="0"
-               style="flex: 3; min-width: 0;">
+               style="flex: 2.8; min-width: 0;">
 
         <button type="button"
                 class="removeOtherExercise"
-                style="width: 28px;">X</button>
+                style="width: 32px; height: 32px; flex-shrink: 0; font-size: 15px;">X</button>
     `;
 
     row.querySelector(".removeOtherExercise").addEventListener("click", function () {
