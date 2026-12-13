@@ -5309,37 +5309,42 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
     const row = document.createElement("div");
     row.className = "other-exercise-item";
     row.style.display = "flex";
-    row.style.gap = "4px";
+    row.style.gap = "3px";
     row.style.marginBottom = "8px";
     row.style.alignItems = "center";
+    row.style.width = "100%";
 
     row.innerHTML = `
         <input type="text"
                class="trainingName otherExerciseName"
                placeholder="Exercise"
-               style="flex: 7; min-width: 0;">
+               style="flex: 1; min-width: 0;">
 
         <input type="number"
                class="trainingName otherExerciseReps"
                placeholder="Repetitions"
                min="0"
-               style="flex: 2.5; min-width: 0;">
+               style="width: 65px; flex: 0 0 65px; min-width: 0;">
 
         <button type="button"
                 class="removeOtherExercise"
+                aria-label="Remove exercise"
                 style="
-                    width: 36px;
+                    width: 24px;
                     height: 36px;
-                    flex-shrink: 0;
-                    font-size: 18px;
-                    font-weight: bold;
+                    flex: 0 0 24px;
+                    padding: 0;
+                    margin: 0;
+                    font-family: Georgia, serif;
+                    font-size: 20px;
+                    font-weight: 900;
+                    line-height: 1;
                     color: #000000;
-                    background: linear-gradient(145deg, #f4c066, #c28b36);
-                    border: 2px solid #000000;
-                    border-radius: 3px;
+                    background: transparent;
+                    border: none;
+                    border-radius: 0;
+                    box-shadow: none;
                     cursor: pointer;
-                    box-shadow: inset 0 1px 2px rgba(255,255,255,0.35),
-                                0 2px 3px rgba(0,0,0,0.4);
                 ">X</button>
     `;
 
