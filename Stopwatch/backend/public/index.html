@@ -1205,22 +1205,23 @@ async function submitRoute() {
     <input type="number" id="duration" class="duration" name="duration"><br><br>
      <label class="trainingName">Other Exercises:</label>
 
-<div id="otherExercisesContainer">
+<div id="otherExercisesContainer" style="
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    min-height: 100px;
+    width: 100%;
+    box-sizing: border-box;
+">
 
-  <div class="other-exercise-item">
-    <input
-      type="text"
-      class="trainingName otherExerciseName"
-      placeholder="Exercise name"
-    >
+    <div id="otherExercisesList"></div>
 
-    <input
-      type="number"
-      class="trainingName otherExerciseReps"
-      placeholder="Repetitions"
-      min="0"
-    >
-  </div>
+    <div style="text-align: center; margin-top: 10px;">
+        <button type="button" id="addOtherExerciseBtn">
+            + Add
+        </button>
+    </div>
 
 </div>
   </div>
