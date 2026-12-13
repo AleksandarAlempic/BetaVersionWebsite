@@ -5265,20 +5265,69 @@ radioDiskImage?.addEventListener('click', () => {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const container = document.getElementById("otherExercisesContainer");
-    const addButton = document.getElementById("addExerciseButton");
+    const list = document.getElementById("otherExercisesList");
+    const addButton = document.getElementById("addOtherExerciseBtn");
 
-    if (!container || !addButton) return;
+    const popup = document.getElementById("otherExercisesPopup");
+    const popupList = document.getElementById("otherExercisesPopupList");
+    const closeButton = document.getElementById("closeOtherExercisesPopup");
 
-    addButton.addEventListener("click", function () {
+    if (!container || !list || !addButton || !popup || !popupList || !closeButton) {
+        return;
+    }
+
+    function getExerciseCount() {
+        return list.querySelectorAll(".other-exercise-item").length;
+    }
+
+    function updateExerciseView() {
+
+        const count = getExerciseCount();
+
+        if (count >= 4) {
+            container.style.overflowY = "auto";
+            container.style.overflowX = "hidden";
+        } else {
+            container.style.overflowY = "hidden";
+        }
+    }
+
+    function openExercisesPopup() {
+
+        popupList.appendChild(list);
+        popup.style.display = "flex";
+
+        updateExerciseView();
+    }
+
+    function closeExercisesPopup() {
+
+        container.insertBefore(list, document.getElementById("addOtherExerciseArea"));
+
+        popup.style.display = "none";
+
+        updateExerciseView();
+    }
+
+    function addExercise() {
+
         const exerciseItem = document.createElement("div");
         exerciseItem.className = "other-exercise-item";
+
+        exerciseItem.style.display = "flex";
+        exerciseItem.style.alignItems = "center";
+        exerciseItem.style.gap = "3px";
+        exerciseItem.style.marginBottom = "8px";
+        exerciseItem.style.width = "100%";
 
         exerciseItem.innerHTML = `
             <input
                 type="text"
                 class="trainingName otherExerciseName"
-                placeholder="Exercise name"
+                placeholder="Exercise"
+                style="flex: 0 0 65%; min-width: 0;"
             >
 
             <input
@@ -5286,49 +5335,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 class="trainingName otherExerciseReps"
                 placeholder="Repetitions"
                 min="0"
+                style="flex: 0 0 22%; min-width: 0;"
             >
 
-            <button type="button" class="removeExerciseButton">
-                X
-            </button>
-        `;
-
-        container.appendChild(exerciseItem);
-
-        exerciseItem.querySelector(".removeExerciseButton")
-            .addEventListener("click", function () {
-                exerciseItem.remove();
-            });
-    });
-});
-
-document.getElementById("addOtherExerciseBtn").addEventListener("click", function () {
-
-    const list = document.getElementById("otherExercisesList");
-
-    const row = document.createElement("div");
-    row.className = "other-exercise-item";
-    row.style.display = "flex";
-    row.style.gap = "3px";
-    row.style.marginBottom = "8px";
-    row.style.alignItems = "center";
-    row.style.width = "100%";
-
-    row.innerHTML = `
-        <input type="text"
-               class="trainingName otherExerciseName"
-               placeholder="Exercise"
-               style="flex: 0 0 65%; min-width: 0;">
-
-        <input type="number"
-               class="trainingName otherExerciseReps"
-               placeholder="Repetitions"
-               min="0"
-               style="flex: 0 0 22%; min-width: 0;">
-
-        <button type="button"
+            <button
+                type="button"
                 class="removeOtherExercise"
-                aria-label="Remove exercise"
                 style="
                     width: 24px;
                     height: 36px;
@@ -5339,21 +5351,52 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
                     font-size: 20px;
                     font-weight: 900;
                     line-height: 1;
-                    color: #000000;
+                    color: black;
                     background: transparent;
                     border: none;
-                    border-radius: 0;
                     box-shadow: none;
                     cursor: pointer;
                 ">X</button>
-    `;
+        `;
 
-    row.querySelector(".removeOtherExercise").addEventListener("click", function () {
-        row.remove();
+        exerciseItem.querySelector(".removeOtherExercise")
+            .addEventListener("click", function () {
+                exerciseItem.remove();
+                updateExerciseView();
+            });
+
+        list.appendChild(exerciseItem);
+
+        updateExerciseView();
+    }
+
+    addButton.addEventListener("click", function () {
+
+        if (getExerciseCount() >= 3) {
+            openExercisesPopup();
+        }
+
+        addExercise();
     });
 
-    list.appendChild(row);
+    container.addEventListener("dblclick", function () {
+        if (getExerciseCount() >= 4) {
+            openExercisesPopup();
+        }
+    });
+
+    closeButton.addEventListener("click", closeExercisesPopup);
+
+    popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+            closeExercisesPopup();
+        }
+    });
+
+    updateExerciseView();
+
 });
+
 
 window.saveTraining = saveTraining;
 window.initMap = initMap;
