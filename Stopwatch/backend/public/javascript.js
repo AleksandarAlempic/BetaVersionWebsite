@@ -5303,58 +5303,58 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-    function addExercise() {
-        const row = document.createElement("div");
-        row.className = "other-exercise-item";
+   function addExercise() {
+    const row = document.createElement("div");
+    row.className = "other-exercise-item";
 
-        row.style.display = "flex";
-        row.style.gap = "3px";
-        row.style.marginBottom = "8px";
-        row.style.alignItems = "center";
-        row.style.width = "100%";
+    row.style.display = "flex";
+    row.style.gap = "3px";
+    row.style.marginBottom = "8px";
+    row.style.alignItems = "center";
+    row.style.width = "100%";
 
-        row.innerHTML = `
-            <input type="text"
-                   class="trainingName otherExerciseName"
-                   placeholder="Exercise"
-                   style="flex: 0 0 65%; min-width: 0;">
+    row.innerHTML = `
+        <input type="text"
+               class="trainingName otherExerciseName"
+               placeholder="Exercise"
+               style="width: 300px; flex: 0 0 300px; min-width: 0; box-sizing: border-box;">
 
-            <input type="number"
-                   class="trainingName otherExerciseReps"
-                   placeholder="Repetitions"
-                   min="0"
-                   style="flex: 0 0 22%; min-width: 0;">
+        <input type="number"
+               class="trainingName otherExerciseReps"
+               placeholder="Repetitions"
+               min="0"
+               style="width: 110px; flex: 0 0 110px; min-width: 0; box-sizing: border-box;">
 
-            <button type="button"
-                    class="removeOtherExercise"
-                    aria-label="Remove exercise"
-                    style="
-                        width: 24px;
-                        height: 36px;
-                        flex: 0 0 24px;
-                        padding: 0;
-                        margin: 0;
-                        font-family: Georgia, serif;
-                        font-size: 20px;
-                        font-weight: 900;
-                        line-height: 1;
-                        color: #000000;
-                        background: transparent;
-                        border: none;
-                        border-radius: 0;
-                        box-shadow: none;
-                        cursor: pointer;
-                    ">X</button>
-        `;
+        <button type="button"
+                class="removeOtherExercise"
+                aria-label="Remove exercise"
+                style="
+                    width: 24px;
+                    height: 36px;
+                    flex: 0 0 24px;
+                    padding: 0;
+                    margin: 0;
+                    font-family: Georgia, serif;
+                    font-size: 20px;
+                    font-weight: 900;
+                    line-height: 1;
+                    color: #000000;
+                    background: transparent;
+                    border: none;
+                    border-radius: 0;
+                    box-shadow: none;
+                    cursor: pointer;
+                ">X</button>
+    `;
 
-        row.querySelector(".removeOtherExercise").addEventListener("click", function () {
-            row.remove();
-            updateExerciseView();
-        });
-
-        list.appendChild(row);
+    row.querySelector(".removeOtherExercise").addEventListener("click", function () {
+        row.remove();
         updateExerciseView();
-    }
+    });
+
+    list.appendChild(row);
+    updateExerciseView();
+}
 
     addButton.addEventListener("click", function () {
 
