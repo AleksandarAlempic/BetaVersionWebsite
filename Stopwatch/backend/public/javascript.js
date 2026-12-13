@@ -5306,22 +5306,6 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
 
     const list = document.getElementById("otherExercisesList");
 
-    if (!list.querySelector(".other-exercise-header")) {
-        const header = document.createElement("div");
-        header.className = "other-exercise-header";
-        header.style.display = "flex";
-        header.style.gap = "8px";
-        header.style.marginBottom = "5px";
-
-        header.innerHTML = `
-            <div style="flex: 7;">Exercises</div>
-            <div style="flex: 3;">Repetitions</div>
-            <div style="width: 28px;"></div>
-        `;
-
-        list.appendChild(header);
-    }
-
     const row = document.createElement("div");
     row.className = "other-exercise-item";
     row.style.display = "flex";
@@ -5348,10 +5332,6 @@ document.getElementById("addOtherExerciseBtn").addEventListener("click", functio
 
     row.querySelector(".removeOtherExercise").addEventListener("click", function () {
         row.remove();
-
-        if (!list.querySelector(".other-exercise-item")) {
-            list.querySelector(".other-exercise-header")?.remove();
-        }
     });
 
     list.appendChild(row);
