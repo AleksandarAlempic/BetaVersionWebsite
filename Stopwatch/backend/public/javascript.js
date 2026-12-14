@@ -852,6 +852,48 @@ retrieveMyTrainingsButton.innerText =
     addRadioButton.lastChild.textContent =
       currentLanguage === "en" ? " Add Radio" : " Dodaj radio";
   }
+
+    updateOtherExercisesLanguage();
+    
+}
+
+function updateOtherExercisesLanguage() {
+
+    const t = trainingTranslations[currentLanguage];
+    if (!t) return;
+
+    // Prvi Other Exercise u Add Training popupu
+    const mainOtherExercise = document.querySelector(
+        'label[for="otherExercise"]'
+    );
+
+    if (mainOtherExercise) {
+        mainOtherExercise.textContent = t.otherExerciseLabel;
+    }
+
+    // Drugi Other Exercises popup
+    const popup = document.getElementById("otherExercisesPopup");
+    if (!popup) return;
+
+    const title = popup.querySelector("h2, h3");
+    if (title) title.textContent = t.otherExercisesTitle;
+
+    const closeButton = document.getElementById("closeOtherExercisesPopup");
+    if (closeButton) closeButton.textContent = t.closeOtherExercises;
+
+    const closeLink = document.getElementById("closeOtherExercisesPopupLink");
+    if (closeLink) closeLink.textContent = t.closeOtherExercises;
+
+    const addButton = document.getElementById("popupAddOtherExerciseBtn");
+    if (addButton) addButton.textContent = t.addOtherExerciseButton;
+
+    popup.querySelectorAll(".otherExerciseName").forEach(input => {
+        input.placeholder = t.exercisePlaceholder;
+    });
+
+    popup.querySelectorAll(".otherExerciseReps").forEach(input => {
+        input.placeholder = t.repetitionsPlaceholder;
+    });
 }
 
 // =================== TRAINING POPUP TRANSLATIONS ===================
@@ -866,6 +908,7 @@ const trainingTranslations = {
     sitUpsLabel: "Sit Ups",
     absCountLabel: "Abs",
     durationLabel: "Duration (min)",
+closeOtherExercises: "Close",
 
     otherExerciseLabel: "Other Exercise",
     otherExercisesTitle: "Other Exercises",
@@ -887,7 +930,7 @@ const trainingTranslations = {
     sitUpsLabel: "Čučnjevi",
     absCountLabel: "Trbušnjaci",
     durationLabel: "Trajanje (min)",
-
+closeOtherExercises: "Zatvori",
     otherExerciseLabel: "Ostale vežbe",
     otherExercisesTitle: "Ostale vežbe",
     exercisePlaceholder: "Vežba",
@@ -935,6 +978,18 @@ function updateTrainingPopupLanguage(lang) {
     if (title) {
       title.textContent = t.otherExercisesTitle;
     }
+
+      const closeButton = document.getElementById("closeOtherExercisesPopup");
+
+if (closeButton) {
+    closeButton.textContent = t.closeOtherExercises;
+}
+
+const closeLink = document.getElementById("closeOtherExercisesPopupLink");
+
+if (closeLink) {
+    closeLink.textContent = t.closeOtherExercises;
+}
 
     const exerciseInputs =
       otherPopup.querySelectorAll(".otherExerciseName");
