@@ -5264,6 +5264,7 @@ radioDiskImage?.addEventListener('click', () => {
     playBtn.dispatchEvent(new Event('click'));
 });
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.getElementById("otherExercisesContainer");
@@ -5277,6 +5278,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!container || !list || !addButton || !popup || !popupList || !closeButton) {
         return;
     }
+
+    // OTHER EXERCISES POPUP STYLE
+    popup.style.fontSize = "38px";
+
+    closeButton.style.minWidth = "75px";
+    closeButton.style.minHeight = "50px";
+    closeButton.style.fontSize = "30px";
 
     function getExerciseCount() {
         return list.querySelectorAll(".other-exercise-item").length;
@@ -5303,71 +5311,73 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-   function addExercise() {
-    const row = document.createElement("div");
-    row.className = "other-exercise-item";
+    function addExercise() {
 
-    row.style.display = "flex";
-    row.style.gap = "3px";
-    row.style.marginBottom = "8px";
-    row.style.alignItems = "center";
-    row.style.width = "100%";
+        const row = document.createElement("div");
+        row.className = "other-exercise-item";
 
+        row.style.display = "flex";
+        row.style.gap = "3px";
+        row.style.marginBottom = "8px";
+        row.style.alignItems = "center";
+        row.style.width = "100%";
 
-row.innerHTML = `
-    <input type="text"
-           class="trainingName otherExerciseName"
-           placeholder="Exercise"
-           style="
-               flex: 60 1 0;
-               width: 0;
-               min-width: 0;
-               margin: 0;
-               box-sizing: border-box;
-           ">
+        row.innerHTML = `
+            <input type="text"
+                   class="trainingName otherExerciseName"
+                   placeholder="Exercise"
+                   style="
+                       flex: 60 1 0;
+                       width: 0;
+                       min-width: 0;
+                       min-height: 50px !important;
+                       margin: 0;
+                       box-sizing: border-box;
+                   ">
 
-    <input type="number"
-           class="trainingName otherExerciseReps"
-           placeholder="Repetitions"
-           min="0"
-           style="
-               flex: 40 1 0;
-               width: 0;
-               min-width: 0;
-               margin: 0;
-               box-sizing: border-box;
-           ">
+            <input type="number"
+                   class="trainingName otherExerciseReps"
+                   placeholder="Repetitions"
+                   min="0"
+                   style="
+                       flex: 40 1 0;
+                       width: 0;
+                       min-width: 0;
+                       min-height: 50px !important;
+                       margin: 0;
+                       box-sizing: border-box;
+                   ">
 
-    <button type="button"
-            class="removeOtherExercise"
-            aria-label="Remove exercise"
-            style="
-                width: 24px;
-                height: 36px;
-                flex: 0 0 24px;
-                padding: 0;
-                margin: 0;
-                font-family: Georgia, serif;
-                font-size: 20px;
-                font-weight: 900;
-                line-height: 1;
-                color: #000000;
-                background: transparent;
-                border: none;
-                border-radius: 0;
-                box-shadow: none;
-                cursor: pointer;
-            ">X</button>
-`;
-       
-    row.querySelector(".removeOtherExercise").addEventListener("click", function () {
-        row.remove();
+            <button type="button"
+                    class="removeOtherExercise"
+                    aria-label="Remove exercise"
+                    style="
+                        width: 24px;
+                        height: 50px;
+                        flex: 0 0 24px;
+                        padding: 0;
+                        margin: 0;
+                        font-family: Georgia, serif;
+                        font-size: 20px;
+                        font-weight: 900;
+                        line-height: 1;
+                        color: #000000;
+                        background: transparent;
+                        border: none;
+                        border-radius: 0;
+                        box-shadow: none;
+                        cursor: pointer;
+                    ">X</button>
+        `;
+
+        row.querySelector(".removeOtherExercise").addEventListener("click", function () {
+            row.remove();
+            updateExerciseView();
+        });
+
+        list.appendChild(row);
         updateExerciseView();
-    });
-
-    list.appendChild(row);
-    updateExerciseView();
-}
+    }
 
     addButton.addEventListener("click", function () {
 
