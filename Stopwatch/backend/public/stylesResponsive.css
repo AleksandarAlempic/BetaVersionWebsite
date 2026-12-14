@@ -2197,11 +2197,10 @@ img { max-width: 100%; height: auto; }
 
 
      .cancelButtonTraining {
-            position: fixed;
-        margin-top: -108.5%;
-        margin-left: 33%;
-        border: 1px solid;
-        height: 40px;
+           position: absolute;
+    margin-top: -108.5%;
+    margin-left: 42%;
+               border: 1px solid;
 }
 
   .form-group{
