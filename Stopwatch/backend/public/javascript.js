@@ -5313,12 +5313,13 @@ document.addEventListener("DOMContentLoaded", function () {
     row.style.alignItems = "center";
     row.style.width = "100%";
 
+
 row.innerHTML = `
     <input type="text"
            class="trainingName otherExerciseName"
            placeholder="Exercise"
            style="
-               flex: 63 1 0;
+               flex: 60 1 0;
                width: 0;
                min-width: 0;
                margin: 0;
@@ -5330,7 +5331,7 @@ row.innerHTML = `
            placeholder="Repetitions"
            min="0"
            style="
-               flex: 37 1 0;
+               flex: 40 1 0;
                width: 0;
                min-width: 0;
                margin: 0;
