@@ -3072,27 +3072,57 @@ fetchNearbyTrainingsButton.addEventListener("click", () => {
     hideMainButtons();
 });
 
+
 addTrainingButton.addEventListener('click', () => {
 
-  trainingPopupMode = "add";
+    trainingPopupMode = "add";
 
+    // Omogući unos
     document.getElementById("trainingName").readOnly = false;
     document.getElementById("userName").readOnly = false;
     document.getElementById("pushUps").readOnly = false;
     document.getElementById("pullUps").readOnly = false;
     document.getElementById("sitUps").readOnly = false;
-  
 
-   document.querySelector(".saveButtonTraining").style.display = "inline-block";
+    const absCount = document.getElementById("absCount");
+    if (absCount) {
+        absCount.readOnly = false;
+        absCount.value = 0;
+    }
 
- document.getElementById("trainingName").value = "";
+    const duration = document.getElementById("duration");
+    if (duration) {
+        duration.readOnly = false;
+        duration.value = 0;
+    }
+
+    // Očisti prethodne Other Exercises vrednosti
+    const otherExercisesList =
+        document.getElementById("otherExercisesList");
+
+    if (otherExercisesList) {
+        otherExercisesList.innerHTML = "";
+    }
+
+    // Očisti osnovna polja
+    document.getElementById("trainingName").value = "";
     document.getElementById("userName").value = "";
     document.getElementById("pushUps").value = 0;
     document.getElementById("pullUps").value = 0;
     document.getElementById("sitUps").value = 0;
-  
-  document.getElementById("trainingPopupTitle").textContent =
+
+    // Prikaži Save
+    document.querySelector(".saveButtonTraining").style.display =
+        "inline-block";
+
+    document.getElementById("trainingPopupTitle").textContent =
         "Add Training";
+
+    const addButton = document.getElementById("addOtherExerciseBtn");
+
+if (addButton) {
+    addButton.style.display = "block";
+}
 
     addTrainingPopup.style.display = "block";
 
