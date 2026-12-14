@@ -5273,15 +5273,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const addButton = document.getElementById("addOtherExerciseBtn");
     const addArea = document.getElementById("addOtherExerciseArea");
 
-    const popup = document.getElementById("kvOtherExercisesPopup");
-    const popupList = document.getElementById("kvOtherExercisesPopupList");
-    const closeButton = document.getElementById("closeKvOtherExercisesPopup");
-    const closeLink = document.getElementById("closeKvOtherExercisesPopupLink");
+    const popup = document.getElementById("otherExercisesPopup");
+    const popupList = document.getElementById("otherExercisesPopupList");
+    const closeButton = document.getElementById("closeOtherExercisesPopup");
 
     if (!container || !list || !addButton || !addArea ||
         !popup || !popupList || !closeButton) {
         console.error("Other Exercises: Missing required HTML element.");
         return;
+    }
+
+    // KV FIT GOLD BACKGROUND
+    const popupContent = popup.firstElementChild;
+
+    if (popupContent) {
+        popupContent.style.setProperty("background", "#f7cc68", "important");
     }
 
     // ORIGINAL VIEW
@@ -5350,10 +5356,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ADD EXERCISE + REPETITIONS
     function addExercise() {
-
         const row = document.createElement("div");
         row.className = "other-exercise-item";
-
         row.style.display = "flex";
         row.style.gap = "3px";
         row.style.marginBottom = "8px";
@@ -5421,13 +5425,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // FIRST ADD
     addButton.addEventListener("click", function () {
-
         openExercisesPopup();
 
         if (getExerciseCount() === 0) {
             addExercise();
         }
-
     });
 
     // SECOND ADD
@@ -5439,6 +5441,8 @@ document.addEventListener("DOMContentLoaded", function () {
     closeButton.addEventListener("click", closeExercisesPopup);
 
     // CLOSE LINK
+    const closeLink = document.getElementById("closeOtherExercisesPopupLink");
+
     if (closeLink) {
         closeLink.addEventListener("click", function (event) {
             event.preventDefault();
@@ -5454,7 +5458,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     updateExerciseView();
-
 });
 
 window.saveTraining = saveTraining;
