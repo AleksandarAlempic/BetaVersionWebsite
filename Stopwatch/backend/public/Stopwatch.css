@@ -3527,3 +3527,7 @@ display: none;
     cursor: pointer;
 }
 
+#otherExercisesPopup .retrievePopupContent {
+    background: #f7cc68 !important;
+}
+
