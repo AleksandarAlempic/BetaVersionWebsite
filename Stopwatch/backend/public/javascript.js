@@ -5265,6 +5265,7 @@ radioDiskImage?.addEventListener('click', () => {
 });
 
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.getElementById("otherExercisesContainer");
@@ -5281,22 +5282,31 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // OTHER EXERCISES POPUP STYLE
-    popup.style.fontSize = "32px";
+    // POPUP STYLE
+    popup.style.fontSize = "30px";
 
     closeButton.style.minWidth = "75px";
     closeButton.style.minHeight = "50px";
     closeButton.style.fontSize = "30px";
+
+    // Keep Add area fixed at the bottom of the original view
+    container.style.display = "flex";
+    container.style.flexDirection = "column";
+
+    list.style.flex = "1 1 auto";
+    list.style.minHeight = "0";
+    list.style.overflowY = "auto";
+
+    addArea.style.flex = "0 0 auto";
+    addArea.style.marginTop = "auto";
 
     function getExerciseCount() {
         return list.querySelectorAll(".other-exercise-item").length;
     }
 
     function updateExerciseView() {
-        const count = getExerciseCount();
-
-        container.style.overflowY = count > 2 ? "auto" : "hidden";
-        container.style.overflowX = "hidden";
+        list.style.overflowY = getExerciseCount() > 2 ? "auto" : "hidden";
+        list.style.overflowX = "hidden";
     }
 
     function openExercisesPopup() {
@@ -5306,7 +5316,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function closeExercisesPopup() {
-
         container.appendChild(list);
         container.appendChild(addArea);
 
@@ -5385,15 +5394,19 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-    // ADD: Always open popup and add a new exercise
+    // ORIGINAL ADD: Open popup
     addButton.addEventListener("click", function () {
         openExercisesPopup();
-        addExercise();
+    });
+
+    // ADD INSIDE POPUP: Add another exercise
+    addButton.addEventListener("dblclick", function (event) {
+        event.preventDefault();
     });
 
     // Double-click on the view opens the popup
     container.addEventListener("dblclick", function (event) {
-        if (getExerciseCount() > 2 && !popup.contains(event.target)) {
+        if (getExerciseCount() > 0 && !popup.contains(event.target)) {
             openExercisesPopup();
         }
     });
