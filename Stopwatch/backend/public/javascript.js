@@ -5283,29 +5283,14 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // --------------------------------
-    // KV FIT POPUP STYLE
-    // --------------------------------
-
+    // POPUP STYLE - KEEP EXISTING BACKGROUND
     popup.style.fontSize = "28px";
-    popup.style.backgroundColor = "#e9dfca";
-
-    popupList.style.backgroundColor = "#f4c066";
-    popupList.style.border = "1px solid #000000";
-    popupList.style.borderRadius = "8px";
-    popupList.style.boxSizing = "border-box";
 
     closeButton.style.minWidth = "75px";
     closeButton.style.minHeight = "50px";
     closeButton.style.fontSize = "30px";
-    closeButton.style.backgroundColor = "#ffffff";
-    closeButton.style.color = "#000000";
-    closeButton.style.border = "1px solid #000000";
 
-    // --------------------------------
     // ORIGINAL VIEW
-    // --------------------------------
-
     container.style.position = "relative";
     container.style.display = "flex";
     container.style.flexDirection = "column";
@@ -5319,7 +5304,7 @@ document.addEventListener("DOMContentLoaded", function () {
     list.style.paddingBottom = "65px";
     list.style.boxSizing = "border-box";
 
-    // FIRST ADD - FIXED AT BOTTOM
+    // FIRST ADD AREA
     addArea.style.position = "absolute";
     addArea.style.bottom = "0";
     addArea.style.left = "0";
@@ -5334,10 +5319,7 @@ document.addEventListener("DOMContentLoaded", function () {
     addArea.style.justifyContent = "center";
     addArea.style.alignItems = "center";
 
-    // --------------------------------
-    // CREATE SECOND ADD BUTTON
-    // --------------------------------
-
+    // CREATE POPUP ADD BUTTON
     let popupAddButton = document.getElementById("popupAddOtherExerciseBtn");
 
     if (!popupAddButton) {
@@ -5348,7 +5330,7 @@ document.addEventListener("DOMContentLoaded", function () {
         popupList.appendChild(popupAddButton);
     }
 
-    // COPY FIRST ADD BUTTON DIMENSIONS
+    // COPY FIRST ADD BUTTON DIMENSIONS AND STYLE
     function copyAddButtonStyle() {
 
         const originalStyle = window.getComputedStyle(addButton);
@@ -5361,28 +5343,26 @@ document.addEventListener("DOMContentLoaded", function () {
         popupAddButton.style.fontSize = originalStyle.fontSize;
         popupAddButton.style.fontFamily = originalStyle.fontFamily;
         popupAddButton.style.fontWeight = originalStyle.fontWeight;
+        popupAddButton.style.border = originalStyle.border;
+        popupAddButton.style.borderRadius = originalStyle.borderRadius;
+        popupAddButton.style.background = originalStyle.background;
+        popupAddButton.style.color = originalStyle.color;
+        popupAddButton.style.boxShadow = originalStyle.boxShadow;
 
         popupAddButton.style.display = "block";
         popupAddButton.style.margin = "12px auto";
         popupAddButton.style.cursor = "pointer";
         popupAddButton.style.boxSizing = "border-box";
-
-        // KV FIT BUTTON STYLE
-        popupAddButton.style.backgroundColor = "#ffffff";
-        popupAddButton.style.color = "#000000";
-        popupAddButton.style.border = "1px solid #000000";
     }
 
     copyAddButtonStyle();
 
-    // --------------------------------
-    // EXERCISE FUNCTIONS
-    // --------------------------------
-
+    // EXERCISE COUNT
     function getExerciseCount() {
         return list.querySelectorAll(".other-exercise-item").length;
     }
 
+    // UPDATE EXERCISE VIEW
     function updateExerciseView() {
         list.style.overflowY = getExerciseCount() > 2 ? "auto" : "hidden";
         list.style.overflowX = "hidden";
@@ -5390,28 +5370,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // OPEN POPUP
     function openExercisesPopup() {
-
         popupList.insertBefore(list, popupAddButton);
-
         popup.style.display = "flex";
-
         copyAddButtonStyle();
     }
 
     // CLOSE POPUP
     function closeExercisesPopup() {
-
         container.insertBefore(list, addArea);
-
         popup.style.display = "none";
-
         updateExerciseView();
     }
 
-    // --------------------------------
     // ADD EXERCISE + REPETITIONS
-    // --------------------------------
-
     function addExercise() {
 
         const row = document.createElement("div");
@@ -5479,42 +5450,33 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         list.appendChild(row);
-
         updateExerciseView();
     }
 
-    // --------------------------------
-    // FIRST ADD: OPEN POPUP + ADD FIRST ROW
-    // --------------------------------
-
+    // FIRST ADD: OPEN POPUP + ADD FIRST ROW IF EMPTY
     addButton.addEventListener("click", function () {
 
         openExercisesPopup();
 
-        addExercise();
+        if (getExerciseCount() === 0) {
+            addExercise();
+        }
 
     });
 
-    // --------------------------------
     // SECOND ADD: ADD ANOTHER ROW
-    // --------------------------------
-
     popupAddButton.addEventListener("click", function () {
-
         addExercise();
-
     });
 
     // CLOSE BUTTON
     closeButton.addEventListener("click", closeExercisesPopup);
 
-    // CLOSE WHEN CLICKING OUTSIDE POPUP
+    // CLOSE WHEN CLICKING OUTSIDE POPUP CONTENT
     popup.addEventListener("click", function (event) {
-
         if (event.target === popup) {
             closeExercisesPopup();
         }
-
     });
 
     updateExerciseView();
