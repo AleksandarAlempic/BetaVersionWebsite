@@ -866,62 +866,105 @@ const trainingTranslations = {
     sitUpsLabel: "Sit Ups",
     absCountLabel: "Abs",
     durationLabel: "Duration (min)",
+
     otherExerciseLabel: "Other Exercise",
+    otherExercisesTitle: "Other Exercises",
+    exercisePlaceholder: "Exercise",
+    repetitionsPlaceholder: "Repetitions",
+    addOtherExerciseButton: "+ Add",
+
     saveButton: "Save",
     cancelButton: "X"
   },
+
   sr: {
-    addTrainingButton: "Dodaj Trening",
+    addTrainingButton: "Dodaj trening",
     trainingNameLabel: "Naziv treninga",
-    trainingDetailsTitle: "Trening detalji",
+    trainingDetailsTitle: "Detalji treninga",
     userNameLabel: "Ime korisnika",
     pushUpsLabel: "Sklekovi",
     pullUpsLabel: "Zgibovi",
     sitUpsLabel: "Čučnjevi",
     absCountLabel: "Trbušnjaci",
     durationLabel: "Trajanje (min)",
+
     otherExerciseLabel: "Ostale vežbe",
+    otherExercisesTitle: "Ostale vežbe",
+    exercisePlaceholder: "Vežba",
+    repetitionsPlaceholder: "Ponavljanja",
+    addOtherExerciseButton: "+ Dodaj",
+
     saveButton: "Sačuvaj",
     cancelButton: "X"
   }
 };
 
 function updateTrainingPopupLanguage(lang) {
-  const translations = trainingTranslations[lang];
+  const t = trainingTranslations[lang];
 
-  if (!translations) {
+  if (!t) {
     console.error("Training translations not found:", lang);
     return;
   }
 
   const setText = (selector, value) => {
     const element = document.querySelector(selector);
-
-    if (element) {
-      element.textContent = value;
-    } else {
-      console.warn("Training popup element not found:", selector);
-    }
+    if (element) element.textContent = value;
   };
 
-  setText("#fetchAddTrainingButton", translations.addTrainingButton);
-  setText('label[for="trainingName"]', translations.trainingNameLabel);
-  setText('label[for="userName"]', translations.userNameLabel);
-  setText('label[for="pushUps"]', translations.pushUpsLabel);
-  setText('label[for="pullUps"]', translations.pullUpsLabel);
-  setText('label[for="sitUps"]', translations.sitUpsLabel);
-  setText('label[for="absCount"]', translations.absCountLabel);
-  setText('label[for="duration"]', translations.durationLabel);
-  setText('label[for="otherExercise"]', translations.otherExerciseLabel);
-  setText(".saveButtonTraining", translations.saveButton);
-  setText(".cancelButtonTraining", translations.cancelButton);
+  // MAIN ADD TRAINING POPUP
+  setText("#fetchAddTrainingButton", t.addTrainingButton);
+  setText('label[for="trainingName"]', t.trainingNameLabel);
+  setText('label[for="userName"]', t.userNameLabel);
+  setText('label[for="pushUps"]', t.pushUpsLabel);
+  setText('label[for="pullUps"]', t.pullUpsLabel);
+  setText('label[for="sitUps"]', t.sitUpsLabel);
+  setText('label[for="absCount"]', t.absCountLabel);
+  setText('label[for="duration"]', t.durationLabel);
+  setText('label[for="otherExercise"]', t.otherExerciseLabel);
 
+  setText(".saveButtonTraining", t.saveButton);
+  setText(".cancelButtonTraining", t.cancelButton);
+
+  // OTHER EXERCISES POPUP
+  const otherPopup = document.getElementById("otherExercisesPopup");
+
+  if (otherPopup) {
+    const title = otherPopup.querySelector("h2, h3");
+
+    if (title) {
+      title.textContent = t.otherExercisesTitle;
+    }
+
+    const exerciseInputs =
+      otherPopup.querySelectorAll(".otherExerciseName");
+
+    exerciseInputs.forEach(input => {
+      input.placeholder = t.exercisePlaceholder;
+    });
+
+    const repetitionInputs =
+      otherPopup.querySelectorAll(".otherExerciseReps");
+
+    repetitionInputs.forEach(input => {
+      input.placeholder = t.repetitionsPlaceholder;
+    });
+
+    const addButton =
+      document.getElementById("popupAddOtherExerciseBtn");
+
+    if (addButton) {
+      addButton.textContent = t.addOtherExerciseButton;
+    }
+  }
+
+  // TRAINING POPUP TITLE
   const title = document.getElementById("trainingPopupTitle");
 
   if (title) {
     title.textContent = trainingPopupMode === "view"
-      ? translations.trainingDetailsTitle
-      : translations.addTrainingButton;
+      ? t.trainingDetailsTitle
+      : t.addTrainingButton;
   }
 }
 
@@ -5436,6 +5479,14 @@ document.addEventListener("DOMContentLoaded", function () {
             row.remove();
             updateExerciseView();
         });
+
+        const t = trainingTranslations[currentLanguage];
+
+row.querySelector(".otherExerciseName").placeholder =
+    t.exercisePlaceholder;
+
+row.querySelector(".otherExerciseReps").placeholder =
+    t.repetitionsPlaceholder;
 
         list.appendChild(row);
         updateExerciseView();
