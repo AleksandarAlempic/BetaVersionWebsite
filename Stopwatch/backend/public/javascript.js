@@ -5290,6 +5290,18 @@ document.addEventListener("DOMContentLoaded", function () {
         popupContent.style.setProperty("background", "#f7cc68", "important");
     }
 
+    // TITLE
+    const popupTitle = popup.querySelector("h2, h3");
+
+    if (popupTitle) {
+        popupTitle.style.fontSize = "35px";
+    }
+
+    // CLOSE BUTTON
+    closeButton.style.width = "80px";
+    closeButton.style.height = "40px";
+    closeButton.style.fontSize = "20px";
+
     // ORIGINAL VIEW
     container.style.position = "relative";
     container.style.display = "flex";
@@ -5329,6 +5341,11 @@ document.addEventListener("DOMContentLoaded", function () {
         popupAddButton.textContent = "+ Add";
         popupList.appendChild(popupAddButton);
     }
+
+    // ADD BUTTON STYLE
+    popupAddButton.style.width = "70px";
+    popupAddButton.style.textAlign = "center";
+    popupAddButton.style.marginLeft = "42%";
 
     // EXERCISE COUNT
     function getExerciseCount() {
