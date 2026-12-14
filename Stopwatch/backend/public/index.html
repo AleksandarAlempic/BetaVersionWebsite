@@ -1341,7 +1341,16 @@ document.getElementById("trainingForm").addEventListener("submit", function(e) {
             pullUps: parseInt(document.getElementById("pullUps").value) || 0,
             sitUps: parseInt(document.getElementById("sitUps").value) || 0,
             absCount: parseInt(document.getElementById("absCount").value) || 0,
-            otherExercise: document.getElementById("otherExercise").value || "",
+            otherExercise: Array.from(
+    document.querySelectorAll("#otherExercisesContainer .otherExerciseName")
+)
+.map((input, index) => ({
+    exercise: input.value.trim(),
+    repetitions: document.querySelectorAll(
+        "#otherExercisesContainer .otherExerciseReps"
+    )[index]?.value.trim() || ""
+}))
+.filter(item => item.exercise !== ""),
             duration: parseInt(document.getElementById("duration").value) || 0,
             latitude: lat,
             longitude: lon
