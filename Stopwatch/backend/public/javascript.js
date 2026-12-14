@@ -5276,10 +5276,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const popup = document.getElementById("otherExercisesPopup");
     const popupList = document.getElementById("otherExercisesPopupList");
     const closeButton = document.getElementById("closeOtherExercisesPopup");
-    const popupAddButton = document.getElementById("popupAddOtherExerciseBtn");
 
     if (!container || !list || !addButton || !addArea ||
-        !popup || !popupList || !closeButton || !popupAddButton) {
+        !popup || !popupList || !closeButton) {
+        console.error("Other Exercises: Missing required HTML element.");
         return;
     }
 
@@ -5290,7 +5290,7 @@ document.addEventListener("DOMContentLoaded", function () {
     closeButton.style.minHeight = "50px";
     closeButton.style.fontSize = "30px";
 
-    // ORIGINAL VIEW: Add stays at the bottom
+    // ORIGINAL VIEW
     container.style.display = "flex";
     container.style.flexDirection = "column";
 
@@ -5302,6 +5302,22 @@ document.addEventListener("DOMContentLoaded", function () {
     addArea.style.flex = "0 0 auto";
     addArea.style.marginTop = "auto";
 
+    // CREATE POPUP ADD BUTTON
+    let popupAddButton = document.getElementById("popupAddOtherExerciseBtn");
+
+    if (!popupAddButton) {
+        popupAddButton = document.createElement("button");
+        popupAddButton.type = "button";
+        popupAddButton.id = "popupAddOtherExerciseBtn";
+        popupAddButton.textContent = "+ Add";
+
+        popupAddButton.style.display = "block";
+        popupAddButton.style.margin = "12px auto";
+        popupAddButton.style.cursor = "pointer";
+
+        popupList.appendChild(popupAddButton);
+    }
+
     function getExerciseCount() {
         return list.querySelectorAll(".other-exercise-item").length;
     }
@@ -5311,21 +5327,22 @@ document.addEventListener("DOMContentLoaded", function () {
         list.style.overflowX = "hidden";
     }
 
+    // OPEN POPUP
     function openExercisesPopup() {
-        popupList.appendChild(list);
-        popupList.appendChild(addArea);
+        popupList.insertBefore(list, popupAddButton);
         popup.style.display = "flex";
     }
 
+    // CLOSE POPUP
     function closeExercisesPopup() {
-        container.appendChild(list);
-        container.appendChild(addArea);
+        container.insertBefore(list, addArea);
 
         popup.style.display = "none";
 
         updateExerciseView();
     }
 
+    // ADD EXERCISE + REPETITIONS
     function addExercise() {
 
         const row = document.createElement("div");
@@ -5369,21 +5386,21 @@ document.addEventListener("DOMContentLoaded", function () {
                     class="removeOtherExercise"
                     aria-label="Remove exercise"
                     style="
-                        width: 24px;
-                        height: 50px;
-                        flex: 0 0 24px;
-                        padding: 0;
-                        margin: 0;
-                        font-family: Georgia, serif;
-                        font-size: 20px;
-                        font-weight: 900;
-                        line-height: 1;
-                        color: #000000;
-                        background: transparent;
-                        border: none;
-                        border-radius: 0;
-                        box-shadow: none;
-                        cursor: pointer;
+                       width: 24px;
+                       height: 50px;
+                       flex: 0 0 24px;
+                       padding: 0;
+                       margin: 0;
+                       font-family: Georgia, serif;
+                       font-size: 20px;
+                       font-weight: 900;
+                       line-height: 1;
+                       color: #000000;
+                       background: transparent;
+                       border: none;
+                       border-radius: 0;
+                       box-shadow: none;
+                       cursor: pointer;
                     ">X</button>
         `;
 
@@ -5396,18 +5413,20 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-    // ORIGINAL ADD: Only opens popup
+    // FIRST ADD: ONLY OPENS POPUP
     addButton.addEventListener("click", function () {
         openExercisesPopup();
     });
 
-    // POPUP ADD: Adds a new Exercise + Repetitions row
+    // SECOND ADD: CREATES NEW EXERCISE ROW
     popupAddButton.addEventListener("click", function () {
         addExercise();
     });
 
+    // CLOSE BUTTON
     closeButton.addEventListener("click", closeExercisesPopup);
 
+    // CLOSE WHEN CLICKING OUTSIDE POPUP CONTENT
     popup.addEventListener("click", function (event) {
         if (event.target === popup) {
             closeExercisesPopup();
