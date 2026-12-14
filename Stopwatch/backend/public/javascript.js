@@ -5276,26 +5276,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const popup = document.getElementById("otherExercisesPopup");
     const popupList = document.getElementById("otherExercisesPopupList");
     const closeButton = document.getElementById("closeOtherExercisesPopup");
+    const popupAddButton = document.getElementById("popupAddOtherExerciseBtn");
 
     if (!container || !list || !addButton || !addArea ||
-        !popup || !popupList || !closeButton) {
+        !popup || !popupList || !closeButton || !popupAddButton) {
         return;
     }
 
     // POPUP STYLE
-    popup.style.fontSize = "30px";
+    popup.style.fontSize = "28px";
 
     closeButton.style.minWidth = "75px";
     closeButton.style.minHeight = "50px";
     closeButton.style.fontSize = "30px";
 
-    // Keep Add area fixed at the bottom of the original view
+    // ORIGINAL VIEW: Add stays at the bottom
     container.style.display = "flex";
     container.style.flexDirection = "column";
 
     list.style.flex = "1 1 auto";
     list.style.minHeight = "0";
     list.style.overflowY = "auto";
+    list.style.overflowX = "hidden";
 
     addArea.style.flex = "0 0 auto";
     addArea.style.marginTop = "auto";
@@ -5394,21 +5396,14 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-    // ORIGINAL ADD: Open popup
+    // ORIGINAL ADD: Only opens popup
     addButton.addEventListener("click", function () {
         openExercisesPopup();
     });
 
-    // ADD INSIDE POPUP: Add another exercise
-    addButton.addEventListener("dblclick", function (event) {
-        event.preventDefault();
-    });
-
-    // Double-click on the view opens the popup
-    container.addEventListener("dblclick", function (event) {
-        if (getExerciseCount() > 0 && !popup.contains(event.target)) {
-            openExercisesPopup();
-        }
+    // POPUP ADD: Adds a new Exercise + Repetitions row
+    popupAddButton.addEventListener("click", function () {
+        addExercise();
     });
 
     closeButton.addEventListener("click", closeExercisesPopup);
