@@ -5273,9 +5273,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const addButton = document.getElementById("addOtherExerciseBtn");
     const addArea = document.getElementById("addOtherExerciseArea");
 
-    const popup = document.getElementById("otherExercisesPopup");
-    const popupList = document.getElementById("otherExercisesPopupList");
-    const closeButton = document.getElementById("closeOtherExercisesPopup");
+    const popup = document.getElementById("kvOtherExercisesPopup");
+    const popupList = document.getElementById("kvOtherExercisesPopupList");
+    const closeButton = document.getElementById("closeKvOtherExercisesPopup");
+    const closeLink = document.getElementById("closeKvOtherExercisesPopupLink");
 
     if (!container || !list || !addButton || !addArea ||
         !popup || !popupList || !closeButton) {
@@ -5335,26 +5336,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // OPEN POPUP
-  // OPEN POPUP
-function openExercisesPopup() {
-    popupList.insertBefore(list, popupAddButton);
-    popup.style.display = "flex";
-
-    const popupContent = popup.querySelector(".retrievePopupContent");
-
-    if (popupContent) {
-        popupContent.style.background = "#f7cc68";
-        popupContent.style.width = "70%";
-        popupContent.style.maxWidth = "500px";
-        popupContent.style.borderRadius = "15px";
-        popupContent.style.padding = "35px";
-        popupContent.style.border = "2px solid black";
-        popupContent.style.boxSizing = "border-box";
-        popupContent.style.minHeight = "420px";
-        popupContent.style.gap = "20px";
-        popupContent.style.boxShadow = "0 0 250px 250px rgba(0, 0, 0, 0.73)";
+    function openExercisesPopup() {
+        popupList.insertBefore(list, popupAddButton);
+        popup.style.display = "flex";
     }
-}
 
     // CLOSE POPUP
     function closeExercisesPopup() {
@@ -5454,8 +5439,6 @@ function openExercisesPopup() {
     closeButton.addEventListener("click", closeExercisesPopup);
 
     // CLOSE LINK
-    const closeLink = document.getElementById("closeOtherExercisesPopupLink");
-
     if (closeLink) {
         closeLink.addEventListener("click", function (event) {
             event.preventDefault();
