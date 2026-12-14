@@ -3531,3 +3531,7 @@ display: none;
     background: #f7cc68 !important;
 }
 
+div#otherExercisesPopup > div.retrievePopupContent.popup-content {
+    background-color: #f7cc68 !important;
+    background: #f7cc68 !important;
+}
