@@ -5283,7 +5283,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // OTHER EXERCISES POPUP STYLE
     popup.style.backgroundColor = "#F1C15A";
-    popup.style.fontSize = "45px";
+    popup.style.fontSize = "35px";
 
     closeButton.style.minWidth = "75px";
     closeButton.style.minHeight = "50px";
@@ -5308,7 +5308,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function closeExercisesPopup() {
 
-        container.insertBefore(list, addArea);
+        // Return exercise list to original container
+        container.appendChild(list);
+
+        // Return Add button area to original container
         container.appendChild(addArea);
 
         popup.style.display = "none";
