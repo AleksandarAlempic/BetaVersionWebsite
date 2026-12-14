@@ -5270,17 +5270,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("otherExercisesContainer");
     const list = document.getElementById("otherExercisesList");
     const addButton = document.getElementById("addOtherExerciseBtn");
+    const addArea = document.getElementById("addOtherExerciseArea");
 
     const popup = document.getElementById("otherExercisesPopup");
     const popupList = document.getElementById("otherExercisesPopupList");
     const closeButton = document.getElementById("closeOtherExercisesPopup");
 
-    if (!container || !list || !addButton || !popup || !popupList || !closeButton) {
+    if (!container || !list || !addButton || !addArea ||
+        !popup || !popupList || !closeButton) {
         return;
     }
 
     // OTHER EXERCISES POPUP STYLE
-    popup.style.fontSize = "38px";
+    popup.style.backgroundColor = "#F1C15A";
+    popup.style.fontSize = "45px";
 
     closeButton.style.minWidth = "75px";
     closeButton.style.minHeight = "50px";
@@ -5299,13 +5302,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function openExercisesPopup() {
         popupList.appendChild(list);
+        popupList.appendChild(addArea);
         popup.style.display = "flex";
     }
 
     function closeExercisesPopup() {
-        const addArea = document.getElementById("addOtherExerciseArea");
 
         container.insertBefore(list, addArea);
+        container.appendChild(addArea);
+
         popup.style.display = "none";
 
         updateExerciseView();
@@ -5330,6 +5335,7 @@ document.addEventListener("DOMContentLoaded", function () {
                        flex: 60 1 0;
                        width: 0;
                        min-width: 0;
+                       height: 50px !important;
                        min-height: 50px !important;
                        margin: 0;
                        box-sizing: border-box;
@@ -5343,6 +5349,7 @@ document.addEventListener("DOMContentLoaded", function () {
                        flex: 40 1 0;
                        width: 0;
                        min-width: 0;
+                       height: 50px !important;
                        min-height: 50px !important;
                        margin: 0;
                        box-sizing: border-box;
