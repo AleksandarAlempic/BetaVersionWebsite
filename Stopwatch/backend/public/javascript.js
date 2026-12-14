@@ -5266,6 +5266,7 @@ radioDiskImage?.addEventListener('click', () => {
 
 
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.getElementById("otherExercisesContainer");
@@ -5297,10 +5298,10 @@ document.addEventListener("DOMContentLoaded", function () {
         popupTitle.style.fontSize = "35px";
     }
 
-    // CLOSE BUTTON
-    closeButton.style.width = "80px";
-    closeButton.style.height = "40px";
-    closeButton.style.fontSize = "20px";
+    // CLOSE BUTTON STYLE
+    closeButton.style.width = "120px";
+    closeButton.style.height = "45px";
+    closeButton.style.fontSize = "30px";
 
     // ORIGINAL VIEW
     container.style.position = "relative";
@@ -5343,9 +5344,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ADD BUTTON STYLE
-    popupAddButton.style.width = "70px";
+    popupAddButton.style.width = "120px";
     popupAddButton.style.textAlign = "center";
-    popupAddButton.style.marginLeft = "42%";
+    popupAddButton.style.marginLeft = "39%";
 
     // EXERCISE COUNT
     function getExerciseCount() {
