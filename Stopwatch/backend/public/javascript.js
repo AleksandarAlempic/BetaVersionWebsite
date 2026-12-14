@@ -5335,10 +5335,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // OPEN POPUP
-    function openExercisesPopup() {
-        popupList.insertBefore(list, popupAddButton);
-        popup.style.display = "flex";
+  // OPEN POPUP
+function openExercisesPopup() {
+    popupList.insertBefore(list, popupAddButton);
+    popup.style.display = "flex";
+
+    const popupContent = popup.querySelector(".retrievePopupContent");
+
+    if (popupContent) {
+        popupContent.style.background = "#f7cc68";
+        popupContent.style.width = "70%";
+        popupContent.style.maxWidth = "500px";
+        popupContent.style.borderRadius = "15px";
+        popupContent.style.padding = "35px";
+        popupContent.style.border = "2px solid black";
+        popupContent.style.boxSizing = "border-box";
+        popupContent.style.minHeight = "420px";
+        popupContent.style.gap = "20px";
+        popupContent.style.boxShadow = "0 0 250px 250px rgba(0, 0, 0, 0.73)";
     }
+}
 
     // CLOSE POPUP
     function closeExercisesPopup() {
