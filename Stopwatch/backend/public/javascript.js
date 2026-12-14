@@ -5283,13 +5283,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // POPUP STYLE - KEEP EXISTING BACKGROUND
-    popup.style.fontSize = "28px";
-
-    closeButton.style.minWidth = "75px";
-    closeButton.style.minHeight = "50px";
-    closeButton.style.fontSize = "30px";
-
     // ORIGINAL VIEW
     container.style.position = "relative";
     container.style.display = "flex";
@@ -5313,56 +5306,29 @@ document.addEventListener("DOMContentLoaded", function () {
     addArea.style.marginBottom = "1%";
     addArea.style.padding = "0";
     addArea.style.background = "transparent";
-    addArea.style.backgroundColor = "transparent";
     addArea.style.zIndex = "5";
     addArea.style.display = "flex";
     addArea.style.justifyContent = "center";
     addArea.style.alignItems = "center";
 
-    // CREATE POPUP ADD BUTTON
+    // SECOND ADD BUTTON
     let popupAddButton = document.getElementById("popupAddOtherExerciseBtn");
 
     if (!popupAddButton) {
         popupAddButton = document.createElement("button");
         popupAddButton.type = "button";
         popupAddButton.id = "popupAddOtherExerciseBtn";
+        popupAddButton.className = "retrievePopupButton";
         popupAddButton.textContent = "+ Add";
         popupList.appendChild(popupAddButton);
     }
-
-    // COPY FIRST ADD BUTTON DIMENSIONS AND STYLE
-    function copyAddButtonStyle() {
-
-        const originalStyle = window.getComputedStyle(addButton);
-
-        popupAddButton.style.width = originalStyle.width;
-        popupAddButton.style.height = originalStyle.height;
-        popupAddButton.style.minWidth = originalStyle.minWidth;
-        popupAddButton.style.minHeight = originalStyle.minHeight;
-        popupAddButton.style.padding = originalStyle.padding;
-        popupAddButton.style.fontSize = originalStyle.fontSize;
-        popupAddButton.style.fontFamily = originalStyle.fontFamily;
-        popupAddButton.style.fontWeight = originalStyle.fontWeight;
-        popupAddButton.style.border = originalStyle.border;
-        popupAddButton.style.borderRadius = originalStyle.borderRadius;
-        popupAddButton.style.background = originalStyle.background;
-        popupAddButton.style.color = originalStyle.color;
-        popupAddButton.style.boxShadow = originalStyle.boxShadow;
-
-        popupAddButton.style.display = "block";
-        popupAddButton.style.margin = "12px auto";
-        popupAddButton.style.cursor = "pointer";
-        popupAddButton.style.boxSizing = "border-box";
-    }
-
-    copyAddButtonStyle();
 
     // EXERCISE COUNT
     function getExerciseCount() {
         return list.querySelectorAll(".other-exercise-item").length;
     }
 
-    // UPDATE EXERCISE VIEW
+    // UPDATE VIEW
     function updateExerciseView() {
         list.style.overflowY = getExerciseCount() > 2 ? "auto" : "hidden";
         list.style.overflowX = "hidden";
@@ -5372,7 +5338,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function openExercisesPopup() {
         popupList.insertBefore(list, popupAddButton);
         popup.style.display = "flex";
-        copyAddButtonStyle();
     }
 
     // CLOSE POPUP
@@ -5453,7 +5418,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateExerciseView();
     }
 
-    // FIRST ADD: OPEN POPUP + ADD FIRST ROW IF EMPTY
+    // FIRST ADD
     addButton.addEventListener("click", function () {
 
         openExercisesPopup();
@@ -5464,7 +5429,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // SECOND ADD: ADD ANOTHER ROW
+    // SECOND ADD
     popupAddButton.addEventListener("click", function () {
         addExercise();
     });
@@ -5472,7 +5437,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // CLOSE BUTTON
     closeButton.addEventListener("click", closeExercisesPopup);
 
-    // CLOSE WHEN CLICKING OUTSIDE POPUP CONTENT
+    // CLOSE LINK
+    const closeLink = document.getElementById("closeOtherExercisesPopupLink");
+
+    if (closeLink) {
+        closeLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            closeExercisesPopup();
+        });
+    }
+
+    // CLICK OUTSIDE POPUP
     popup.addEventListener("click", function (event) {
         if (event.target === popup) {
             closeExercisesPopup();
