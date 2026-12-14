@@ -863,13 +863,14 @@ function updateOtherExercisesLanguage() {
     if (!t) return;
 
     // Prvi Other Exercise u Add Training popupu
-    const mainOtherExercise = document.querySelector(
-        'label[for="otherExercise"]'
-    );
+  const mainOtherExercise = document.querySelector(
+    '#otherExercisesContainer'
+)?.previousElementSibling;
 
-    if (mainOtherExercise) {
-        mainOtherExercise.textContent = t.otherExerciseLabel;
-    }
+if (mainOtherExercise) {
+    mainOtherExercise.textContent =
+        currentLanguage === "en" ? "Other Exercises:" : "Ostale vežbe:";
+}
 
     // Drugi Other Exercises popup
     const popup = document.getElementById("otherExercisesPopup");
