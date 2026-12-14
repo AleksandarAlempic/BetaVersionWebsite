@@ -2629,6 +2629,25 @@ function openTrainingPopup(training) {
         document.getElementById("duration").readOnly = true;
     }
 
+    // =================== OTHER EXERCISES VIEW MODE ===================
+
+const otherExercisesContainer = document.getElementById("otherExercisesContainer");
+
+if (otherExercisesContainer) {
+
+    // Sakrij Add dugme
+    const addButton = document.getElementById("addOtherExerciseBtn");
+
+    if (addButton) {
+        addButton.style.display = "none";
+    }
+
+    // Sva polja su read-only
+    otherExercisesContainer.querySelectorAll("input").forEach(input => {
+        input.readOnly = true;
+    });
+}
+
     // =================== HIDE SAVE ===================
 
     document.querySelector(".saveButtonTraining").style.display = "none"; 
