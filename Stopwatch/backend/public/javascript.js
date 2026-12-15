@@ -5424,10 +5424,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const popup = document.getElementById("otherExercisesPopup");
     const popupList = document.getElementById("otherExercisesPopupList");
-    const closeButton = document.getElementById("closeOtherExercisesPopup");
 
     if (!container || !list || !addButton || !addArea ||
-        !popup || !popupList || !closeButton) {
+        !popup || !popupList) {
         console.error("Other Exercises: Missing required HTML element.");
         return;
     }
@@ -5437,6 +5436,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (popupContent) {
         popupContent.style.setProperty("background", "#f7cc68", "important");
+        popupContent.style.position = "relative";
     }
 
     // TITLE
@@ -5446,10 +5446,38 @@ document.addEventListener("DOMContentLoaded", function () {
         popupTitle.style.fontSize = "35px";
     }
 
-    // CLOSE BUTTON STYLE
-    closeButton.style.width = "120px";
-    closeButton.style.height = "45px";
-    closeButton.style.fontSize = "30px";
+    // CREATE X CLOSE BUTTON
+    let closeButton = document.getElementById("closeOtherExercisesPopup");
+
+    if (!closeButton) {
+        closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.id = "closeOtherExercisesPopup";
+        closeButton.textContent = "×";
+        popupContent.appendChild(closeButton);
+    }
+
+    // X BUTTON STYLE
+    closeButton.style.position = "absolute";
+    closeButton.style.top = "10px";
+    closeButton.style.right = "12px";
+    closeButton.style.width = "40px";
+    closeButton.style.height = "40px";
+    closeButton.style.padding = "0";
+    closeButton.style.margin = "0";
+    closeButton.style.background = "transparent";
+    closeButton.style.border = "none";
+    closeButton.style.boxShadow = "none";
+    closeButton.style.borderRadius = "0";
+    closeButton.style.color = "#000000";
+    closeButton.style.fontFamily = "Arial, sans-serif";
+    closeButton.style.fontSize = "36px";
+    closeButton.style.fontWeight = "bold";
+    closeButton.style.lineHeight = "1";
+    closeButton.style.cursor = "pointer";
+    closeButton.style.zIndex = "100";
+
+    closeButton.setAttribute("aria-label", "Close popup");
 
     // ORIGINAL VIEW
     container.style.position = "relative";
@@ -5587,11 +5615,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const t = trainingTranslations[currentLanguage];
 
-row.querySelector(".otherExerciseName").placeholder =
-    t.exercisePlaceholder;
+        row.querySelector(".otherExerciseName").placeholder =
+            t.exercisePlaceholder;
 
-row.querySelector(".otherExerciseReps").placeholder =
-    t.repetitionsPlaceholder;
+        row.querySelector(".otherExerciseReps").placeholder =
+            t.repetitionsPlaceholder;
 
         list.appendChild(row);
         updateExerciseView();
@@ -5611,7 +5639,7 @@ row.querySelector(".otherExerciseReps").placeholder =
         addExercise();
     });
 
-    // CLOSE BUTTON
+    // CLOSE WITH X
     closeButton.addEventListener("click", closeExercisesPopup);
 
     // CLOSE LINK
