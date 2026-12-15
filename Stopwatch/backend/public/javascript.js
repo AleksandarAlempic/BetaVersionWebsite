@@ -5413,8 +5413,6 @@ radioDiskImage?.addEventListener('click', () => {
 });
 
 
-
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.getElementById("otherExercisesContainer");
