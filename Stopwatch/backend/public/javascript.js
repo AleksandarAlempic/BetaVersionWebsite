@@ -5451,13 +5451,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!closeButton) {
         closeButton = document.createElement("button");
-        closeButton.type = "button";
         closeButton.id = "closeOtherExercisesPopup";
-        closeButton.textContent = "×";
+        closeButton.type = "button";
         popupContent.appendChild(closeButton);
     }
 
-    // X BUTTON STYLE
+    // FORCE X ONLY
+    closeButton.innerHTML = "X";
+    closeButton.textContent = "X";
+
     closeButton.style.position = "absolute";
     closeButton.style.top = "10px";
     closeButton.style.right = "12px";
