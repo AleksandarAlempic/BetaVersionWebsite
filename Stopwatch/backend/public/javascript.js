@@ -5462,8 +5462,8 @@ document.addEventListener("DOMContentLoaded", function () {
     closeButton.style.position = "absolute";
     closeButton.style.top = "10px";
     closeButton.style.right = "12px";
-    closeButton.style.width = "22px";
-    closeButton.style.height = "22px";
+    closeButton.style.width = "25px";
+    closeButton.style.height = "25px";
     closeButton.style.padding = "0";
     closeButton.style.margin = "0";
     closeButton.style.display = "flex";
