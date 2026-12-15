@@ -5451,27 +5451,31 @@ document.addEventListener("DOMContentLoaded", function () {
         closeButton = document.createElement("button");
         closeButton.id = "closeOtherExercisesPopup";
         closeButton.type = "button";
-        popupContent.appendChild(closeButton);
     }
 
-    // FORCE X ONLY
-    closeButton.innerHTML = "X";
+    // PLACE X BUTTON INSIDE POPUP CONTENT
+    popupContent.appendChild(closeButton);
+
+    // X BUTTON - EXACT REFERENCE STYLE
     closeButton.textContent = "X";
 
     closeButton.style.position = "absolute";
     closeButton.style.top = "10px";
     closeButton.style.right = "12px";
-    closeButton.style.width = "40px";
-    closeButton.style.height = "40px";
+    closeButton.style.width = "22px";
+    closeButton.style.height = "22px";
     closeButton.style.padding = "0";
     closeButton.style.margin = "0";
-    closeButton.style.background = "transparent";
-    closeButton.style.border = "none";
-    closeButton.style.boxShadow = "none";
+    closeButton.style.display = "flex";
+    closeButton.style.alignItems = "center";
+    closeButton.style.justifyContent = "center";
+    closeButton.style.background = "#f5f5f5";
+    closeButton.style.border = "1px solid #555555";
     closeButton.style.borderRadius = "0";
-    closeButton.style.color = "#000000";
+    closeButton.style.boxShadow = "1px 1px 2px rgba(0,0,0,0.5)";
+    closeButton.style.color = "#777777";
     closeButton.style.fontFamily = "Arial, sans-serif";
-    closeButton.style.fontSize = "36px";
+    closeButton.style.fontSize = "14px";
     closeButton.style.fontWeight = "bold";
     closeButton.style.lineHeight = "1";
     closeButton.style.cursor = "pointer";
