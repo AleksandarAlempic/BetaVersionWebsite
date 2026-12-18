@@ -3,7 +3,9 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
-require('dotenv').config();
+require('dotenv').config({
+    path: path.resolve(__dirname, '../../.env')
+});
 
 console.log("ENV CHECK:", {
     url: !!process.env.SUPABASE_URL,
