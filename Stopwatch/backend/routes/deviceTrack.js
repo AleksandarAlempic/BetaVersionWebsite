@@ -1,4 +1,5 @@
 const express = require("express");
+require("dotenv").config();
 const router = express.Router();
 const { createClient } = require("@supabase/supabase-js");
 const fetch = require("node-fetch"); // npm i node-fetch
