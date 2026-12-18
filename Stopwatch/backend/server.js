@@ -5,6 +5,11 @@ const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
+console.log("ENV CHECK:", {
+    url: !!process.env.SUPABASE_URL,
+    key: !!process.env.SUPABASE_ANON_KEY
+});
+
 const app = express();
 const port = process.env.PORT || 4000;
 
