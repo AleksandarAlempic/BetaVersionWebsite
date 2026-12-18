@@ -2727,8 +2727,21 @@ if (navigator.serviceWorker) {
 }
 
     // 3️⃣ Fetch sa relativnim path-om (TTL radi automatski)
-    const res = await fetch(`/api/nearby-trainings?lat=${latitude}&lng=${longitude}&radius=${radius}`);
-    const trainings = await res.json();
+   const res = await fetch(url);
+
+if (!res.ok) {
+    throw new Error(`Nearby trainings HTTP error: ${res.status} ${res.statusText}`);
+}
+
+const contentType = res.headers.get("content-type");
+
+if (!contentType || !contentType.includes("application/json")) {
+    const responseText = await res.text();
+    console.error("Expected JSON, received:", responseText.substring(0, 500));
+    throw new Error("Nearby trainings returned HTML instead of JSON.");
+}
+
+const trainings = await res.json();
 
     if (!Array.isArray(trainings) || trainings.length === 0) {
       alert(translations[currentLanguage].noNearbyTrainings);
