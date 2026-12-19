@@ -2582,8 +2582,8 @@ function openTrainingPopup(training) {
     document.getElementById("trainingName").value = 
         training.trainingName || ""; 
  
-    document.getElementById("userName").value = 
-        training.userName || ""; 
+    // document.getElementById("userName").value = 
+    //     training.userName || ""; 
  
     document.getElementById("pushUps").value = 
         training.pushUps || 0; 
@@ -2612,7 +2612,7 @@ function openTrainingPopup(training) {
     // =================== READ ONLY ===================
 
     document.getElementById("trainingName").readOnly = true;
-    document.getElementById("userName").readOnly = true;
+    // document.getElementById("userName").readOnly = true;
     document.getElementById("pushUps").readOnly = true;
     document.getElementById("pullUps").readOnly = true;
     document.getElementById("sitUps").readOnly = true;
@@ -3092,7 +3092,7 @@ addTrainingButton.addEventListener('click', () => {
 
     // Omogući unos
     document.getElementById("trainingName").readOnly = false;
-    document.getElementById("userName").readOnly = false;
+    // document.getElementById("userName").readOnly = false;
     document.getElementById("pushUps").readOnly = false;
     document.getElementById("pullUps").readOnly = false;
     document.getElementById("sitUps").readOnly = false;
@@ -3119,7 +3119,7 @@ addTrainingButton.addEventListener('click', () => {
 
     // Očisti osnovna polja
     document.getElementById("trainingName").value = "";
-    document.getElementById("userName").value = "";
+    // document.getElementById("userName").value = "";
     document.getElementById("pushUps").value = 0;
     document.getElementById("pullUps").value = 0;
     document.getElementById("sitUps").value = 0;
