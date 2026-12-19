@@ -1190,8 +1190,10 @@ async function submitRoute() {
                 <form id="trainingForm" style="margin-top: -3%; display: flex; gap: 20px; flex-wrap: wrap;">
   <!-- LEFT COLUMN -->
   <div class="form-group" style="flex: 1; min-width: 200px;">
-    <label class="trainingName" for="trainingName">Training Name:</label><br>
-    <input type="text" class="trainingName" id="trainingName" name="trainingName"><br><br>
+    <label style="position: absolute;
+    margin-left: 5%;
+    margin-top: 5%;" class="trainingName" for="trainingName">Training Name:</label><br>
+    <input style="margin-top: 17%;" type="text" class="trainingName" id="trainingName" name="trainingName"><br><br>
 
     <!-- <label class="trainingName" for="userName">User name:</label><br>
     <input type="text" class="userName" id="userName" name="userName"><br><br> -->
@@ -1199,8 +1201,10 @@ async function submitRoute() {
    
 
    
-    <label class="absCount" for="absCount">Sit ups:</label><br>
-    <input type="number" class="absCount" id="absCount" name="absCount"><br><br>
+    <label class="absCount" style="margin-top: -6%;
+    position: absolute;
+    margin-left: -8%;" for="absCount">Sit ups:</label><br>
+    <input style="margin-top: -8.5%; type="number" class="absCount" id="absCount" name="absCount"><br><br>
      <label class="trainingName" for="duration">Duration (min):</label><br>
     <input type="number" id="duration" class="duration" name="duration"><br><br>
      <label class="trainingName">Other Exercises:</label>
