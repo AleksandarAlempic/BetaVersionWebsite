@@ -2234,6 +2234,7 @@ img { max-width: 100%; height: auto; }
         cursor: pointer;
         transition: all 0.2s ease;
         font-size: 27px;
+        margin-bottom: 5%;
   }
 
   .trainingName{
