@@ -2189,8 +2189,9 @@ body{
 
 
      .addTrainingPopup {
-        max-width: 630px;
+        max-width: 620px;
         min-height: 650px;
+        max-height: 730px;
         background: #f7cc68;
         position: relative;
         z-index: 1000000000000;
@@ -2210,6 +2211,7 @@ body{
     background: lightgreen;
     margin-left: 4%;
     border-radius: 5%;
+    margin-bottom: 5%;
   }
 
   .trainingName{
