@@ -1311,6 +1311,57 @@ async function submitRoute() {
     color: #000;
 ">
 </div>
+      <!-- REST TIME POPUP -->
+<div id="restTimeCaloriesPopup" style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    padding: 25px;
+    background: #F5E1A8;
+    border: 3px solid black;
+    border-radius: 5px;
+    z-index: 10001;
+    text-align: center;
+">
+
+    <h2 style="margin-top: 0;">Rest Time</h2>
+
+    <label for="restTimeInput">Rest Time (minutes):</label>
+
+    <input
+        type="number"
+        id="restTimeInput"
+        min="0"
+        step="1"
+        value="0"
+        style="
+            display: block;
+            width: 100%;
+            height: 45px;
+            margin: 15px 0;
+            font-size: 22px;
+            text-align: center;
+            box-sizing: border-box;
+        "
+    >
+
+    <button
+        type="button"
+        id="confirmTrainingCaloriesBtn"
+        style="
+            min-width: 150px;
+            min-height: 45px;
+            font-size: 20px;
+            font-weight: bold;
+        "
+    >
+        Calculate
+    </button>
+
+</div>
   </div>
 
   <!-- RIGHT COLUMN -->
