@@ -284,12 +284,16 @@ function calculateTrainingCalories({
     // Osnovna procena potrošnje prema obimu vežbi
     const baseCalories = totalVolume * weight * 0.025;
 
-    // Korekcija intenziteta
-    const intensityFactor = activeMET / 5.0;
+  // Kontinuirana korekcija intenziteta prema gustini treninga
+const referenceDensity = 3;
+const intensityFactor = Math.max(
+    0.5,
+    Math.min(2.0, density / referenceDensity)
+);
 
-    // Aktivne kalorije
-    const activeCalories =
-        baseCalories * intensityFactor;
+// Aktivne kalorije
+const activeCalories =
+    baseCalories * intensityFactor;
 
     // Kalorije tokom odmora
     const REST_MET = 1.3;
