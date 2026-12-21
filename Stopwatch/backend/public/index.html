@@ -1287,8 +1287,17 @@ async function submitRoute() {
 
     </div>
 </div>
-      <!-- CALCULATE CALORIES BUTTON -->
-<div style="text-align: center; margin-top: 15px;">
+  
+<!-- CALCULATE CALORIES + RESULT -->
+<div style="
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+    margin-left: 6%;
+    width: 100%;
+">
+
     <button
         type="button"
         id="calculateTrainingCaloriesBtn"
@@ -1300,6 +1309,7 @@ async function submitRoute() {
         ">
         Calculate Calories
     </button>
+
 </div>
 
 <div id="trainingCaloriesResult" style="
