@@ -129,52 +129,115 @@ function calculateTrainingCalories({
         return null;
     }
 
-    const push = Number(pushUps);
-    const pull = Number(pullUps);
-    const squats = Number(sitUps);
-    const abs = Number(absCount);
+    const values = [
+        Number(pushUps),
+        Number(pullUps),
+        Number(sitUps),
+        Number(absCount)
+    ];
 
-    if ([push, pull, squats, abs].some(
-        value => !Number.isFinite(value) || value < 0
-    )) {
+    if (values.some(v => !Number.isFinite(v) || v < 0)) {
         return null;
     }
 
-    let totalVolume =
-        push * 1.0 +
-        pull * 1.5 +
-        squats * 0.8 +
-        abs * 0.6;
+    const [push, pull, squats, abs] = values;
 
-    const exerciseFactors = {
-        "burpees": 1.5,
-        "jumping jacks": 1.5,
-        "jumping jack": 1.5,
-        "skakaci": 1.5,
-        "lunges": 1.0,
-        "lunge": 1.0,
-        "iskoraci": 1.0,
-        "squats": 1.0,
-        "cucnjevi": 1.0,
-        "mountain climbers": 1.0,
-        "plank": 0.7,
-        "izdrzaj": 0.7,
-        "crunches": 0.7,
-        "trbusnjaci": 0.7,
-        "leg raises": 0.7
-    };
+    // Normalizacija naziva vežbi
+    function normalizeExerciseName(name) {
+        return String(name || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "dj")
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim()
+            .replace(/\s+/g, " ");
+    }
+
+    // Faktori vežbi
+  const exerciseFactors = {
+    // Grudi
+    "bench": 1.3,
+    "bench press": 1.3,
+    "benchpress": 1.3,
+    "kosi bench": 1.3,
+    "incline bench": 1.3,
+    "incline bench press": 1.3,
+    "dumbbell press": 1.2,
+    "potisak bucicama": 1.2,
+    "fly": 0.9,
+    "pec deck": 0.9,
+
+    // Ledja
+    "lat": 1.2,
+    "lat sprava": 1.2,
+    "lat masina": 1.2,
+    "lat pulldown": 1.2,
+    "veslanje": 1.2,
+    "seated row": 1.2,
+    "barbell row": 1.3,
+    "bent over row": 1.3,
+    "deadlift": 1.5,
+    "mrtvo dizanje": 1.5,
+
+    // Ramena
+    "shoulder press": 1.2,
+    "potisak za ramena": 1.2,
+    "military press": 1.3,
+    "lateral raises": 0.9,
+    "lateral raise": 0.9,
+    "odrucenje": 0.9,
+    "predrucenje": 0.9,
+
+    // Ruke
+    "biceps curl": 0.9,
+    "biceps pregib": 0.9,
+    "hammer curl": 0.9,
+    "triceps pushdown": 0.9,
+    "triceps sajla": 0.9,
+    "triceps extension": 0.9,
+    "propadanja": 1.2,
+    "dips": 1.2,
+
+    // Noge
+    "leg press": 1.3,
+    "cucanj": 1.2,
+    "cucnjevi": 1.2,
+    "squat": 1.2,
+    "squats": 1.2,
+    "leg extension": 0.9,
+    "ekstenzija nogu": 0.9,
+    "leg curl": 0.9,
+    "pregib nogu": 0.9,
+    "lunges": 1.0,
+    "iskoraci": 1.0,
+    "calf raises": 0.7,
+    "listovi": 0.7,
+
+    // Ostale vezbe
+    "burpees": 1.5,
+    "jumping jacks": 1.5,
+    "mountain climbers": 1.2,
+    "plank": 0.7,
+    "izdrzaj": 0.7,
+    "crunches": 0.7,
+    "trbusnjaci": 0.7,
+    "leg raises": 0.7
+};
 
     if (!Array.isArray(otherExercises)) {
         return null;
     }
 
-    for (const exercise of otherExercises) {
-        const name = String(exercise.exercise || "")
-            .trim()
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
+    // Ukupan ponderisani broj ponavljanja
+    let totalVolume =
+        push * 1.0 +
+        pull * 1.5 +
+        squats * 1.2 +
+        abs * 0.6;
 
+    for (const exercise of otherExercises) {
+        const name = normalizeExerciseName(exercise.exercise);
         const reps = Number(exercise.repetitions);
 
         if (!name) continue;
@@ -183,11 +246,24 @@ function calculateTrainingCalories({
             return null;
         }
 
-        totalVolume += reps * (exerciseFactors[name] ?? 1.0);
+        const factor = exerciseFactors[name] ?? 1.0;
+
+        totalVolume += reps * factor;
     }
 
-    const density = totalVolume / duration;
+    // Aktivno vreme treninga
+    const activeTime = duration - restTime;
 
+    if (activeTime <= 0 && totalVolume > 0) {
+        return null;
+    }
+
+    // Gustina treninga: ponderisana ponavljanja po aktivnom minutu
+    const density = activeTime > 0
+        ? totalVolume / activeTime
+        : 0;
+
+    // Intenzitet prema gustini treninga
     let intensity;
     let activeMET;
 
@@ -205,16 +281,24 @@ function calculateTrainingCalories({
         activeMET = 8.0;
     }
 
-    const activeTime = duration - restTime;
-    const REST_MET = 1.3;
+    // Osnovna procena potrošnje prema obimu vežbi
+    const baseCalories = totalVolume * weight * 0.025;
 
+    // Korekcija intenziteta
+    const intensityFactor = activeMET / 5.0;
+
+    // Aktivne kalorije
     const activeCalories =
-        (activeMET * 3.5 * weight / 200) * activeTime;
+        baseCalories * intensityFactor;
+
+    // Kalorije tokom odmora
+    const REST_MET = 1.3;
 
     const restCalories =
         (REST_MET * 3.5 * weight / 200) * restTime;
 
-    const totalCalories = activeCalories + restCalories;
+    const totalCalories =
+        activeCalories + restCalories;
 
     return {
         calories: Math.round(totalCalories),
@@ -228,39 +312,6 @@ function calculateTrainingCalories({
         totalVolume: Math.round(totalVolume * 10) / 10,
         density: Math.round(density * 100) / 100
     };
-}
-
-// MET procena prema brzini
-function getMET(speedKmh) {
-    if (speedKmh < 3) return 2.0;
-    if (speedKmh < 4) return 2.8;
-    if (speedKmh < 5) return 3.5;
-    if (speedKmh < 6) return 4.3;
-    if (speedKmh < 7) return 5.0;
-    if (speedKmh < 8) return 6.0;
-    if (speedKmh < 9) return 7.0;
-    if (speedKmh < 10) return 8.3;
-    return 9.8;
-}
-
-// Obračun aktivnih kalorija
-function calculateCalories(speedKmh, durationSeconds) {
-    if (
-        userWeightKg === null ||
-        !Number.isFinite(speedKmh) ||
-        !Number.isFinite(durationSeconds) ||
-        speedKmh < 2 ||
-        durationSeconds <= 0
-    ) {
-        return 0;
-    }
-
-    const met = getMET(speedKmh);
-
-    return (
-        ((met - 1) * 3.5 * userWeightKg / 200) *
-        (durationSeconds / 60)
-    );
 }
 
 // Dodavanje kalorija za jedan validan GPS interval
