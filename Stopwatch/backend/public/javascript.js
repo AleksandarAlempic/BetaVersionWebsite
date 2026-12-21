@@ -102,6 +102,134 @@ async function loadUserWeight() {
     console.log("User weight:", userWeightKg, "kg");
 }
 
+// ======================================
+// KV FIT - STRENGTH TRAINING CALORIES
+// ======================================
+
+function calculateTrainingCalories({
+    duration,
+    restTime = 0,
+    pushUps = 0,
+    pullUps = 0,
+    sitUps = 0,       // Existing field: Squats
+    absCount = 0,     // Abdominal sit-ups
+    otherExercises = []
+}) {
+    const weight = Number(userWeightKg);
+    duration = Number(duration);
+    restTime = Number(restTime);
+
+    if (
+        !Number.isFinite(weight) || weight <= 0 ||
+        !Number.isFinite(duration) || duration <= 0 ||
+        !Number.isFinite(restTime) ||
+        restTime < 0 ||
+        restTime > duration
+    ) {
+        return null;
+    }
+
+    const push = Number(pushUps);
+    const pull = Number(pullUps);
+    const squats = Number(sitUps);
+    const abs = Number(absCount);
+
+    if ([push, pull, squats, abs].some(
+        value => !Number.isFinite(value) || value < 0
+    )) {
+        return null;
+    }
+
+    let totalVolume =
+        push * 1.0 +
+        pull * 1.5 +
+        squats * 0.8 +
+        abs * 0.6;
+
+    const exerciseFactors = {
+        "burpees": 1.5,
+        "jumping jacks": 1.5,
+        "jumping jack": 1.5,
+        "skakaci": 1.5,
+        "lunges": 1.0,
+        "lunge": 1.0,
+        "iskoraci": 1.0,
+        "squats": 1.0,
+        "cucnjevi": 1.0,
+        "mountain climbers": 1.0,
+        "plank": 0.7,
+        "izdrzaj": 0.7,
+        "crunches": 0.7,
+        "trbusnjaci": 0.7,
+        "leg raises": 0.7
+    };
+
+    if (!Array.isArray(otherExercises)) {
+        return null;
+    }
+
+    for (const exercise of otherExercises) {
+        const name = String(exercise.exercise || "")
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+        const reps = Number(exercise.repetitions);
+
+        if (!name) continue;
+
+        if (!Number.isFinite(reps) || reps < 0) {
+            return null;
+        }
+
+        totalVolume += reps * (exerciseFactors[name] ?? 1.0);
+    }
+
+    const density = totalVolume / duration;
+
+    let intensity;
+    let activeMET;
+
+    if (density < 2) {
+        intensity = "Light";
+        activeMET = 3.5;
+    } else if (density < 4) {
+        intensity = "Moderate";
+        activeMET = 5.0;
+    } else if (density < 6) {
+        intensity = "Vigorous";
+        activeMET = 6.0;
+    } else {
+        intensity = "Very Vigorous";
+        activeMET = 8.0;
+    }
+
+    const activeTime = duration - restTime;
+    const REST_MET = 1.3;
+
+    const activeCalories =
+        (activeMET * 3.5 * weight / 200) * activeTime;
+
+    const restCalories =
+        (REST_MET * 3.5 * weight / 200) * restTime;
+
+    const totalCalories = activeCalories + restCalories;
+
+    return {
+        calories: Math.round(totalCalories),
+        activeCalories: Math.round(activeCalories),
+        restCalories: Math.round(restCalories),
+        activeTime,
+        restTime,
+        intensity,
+        met: activeMET,
+        restMET: REST_MET,
+        totalVolume: Math.round(totalVolume * 10) / 10,
+        density: Math.round(density * 100) / 100
+    };
+}
+
 // MET procena prema brzini
 function getMET(speedKmh) {
     if (speedKmh < 3) return 2.0;
