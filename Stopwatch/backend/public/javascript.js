@@ -294,9 +294,9 @@ const intensityFactor = Math.min(
 const activeCalories = baseCalories * intensityFactor;
 
     
-// Aktivne kalorije
-const activeCalories =
-    baseCalories * intensityFactor;
+// // Aktivne kalorije
+// const activeCalories =
+//     baseCalories * intensityFactor;
 
     // Kalorije tokom odmora
     const REST_MET = 1.3;
