@@ -5807,5 +5807,172 @@ document.addEventListener("DOMContentLoaded", function () {
     updateExerciseView();
 });
 
+// ======================================
+// KV FIT - TRAINING CALORIES POPUP
+// ======================================
+
+let calculatedTrainingCalories = null;
+let calculatedTrainingRestTime = 0;
+
+// HTML elementi
+const calculateTrainingCaloriesBtn =
+    document.getElementById("calculateTrainingCaloriesBtn");
+
+const restTimeCaloriesPopup =
+    document.getElementById("restTimeCaloriesPopup");
+
+const restTimeInput =
+    document.getElementById("restTimeInput");
+
+const confirmTrainingCaloriesBtn =
+    document.getElementById("confirmTrainingCaloriesBtn");
+
+const trainingCaloriesResult =
+    document.getElementById("trainingCaloriesResult");
+
+
+// 1. Otvaranje Rest Time popup-a
+if (calculateTrainingCaloriesBtn) {
+
+    calculateTrainingCaloriesBtn.addEventListener("click", function () {
+
+        const duration = Number(
+            document.getElementById("duration")?.value
+        );
+
+        if (!Number.isFinite(duration) || duration <= 0) {
+            alert("Please enter a valid training duration.");
+            return;
+        }
+
+        restTimeInput.value = "0";
+
+        trainingCaloriesResult.style.display = "none";
+
+        restTimeCaloriesPopup.style.display = "block";
+    });
+}
+
+
+// 2. Obračun kalorija
+if (confirmTrainingCaloriesBtn) {
+
+    confirmTrainingCaloriesBtn.addEventListener("click", function () {
+
+        const duration = Number(
+            document.getElementById("duration")?.value
+        );
+
+        const restTime = Number(restTimeInput.value);
+
+        // Provera vremena odmora
+        if (
+            !Number.isFinite(restTime) ||
+            restTime < 0 ||
+            restTime > duration
+        ) {
+            alert("Rest Time must be between 0 and total training duration.");
+            return;
+        }
+
+        // Prikupljanje osnovnih vežbi
+        const pushUps = Number(
+            document.getElementById("pushUps")?.value || 0
+        );
+
+        const pullUps = Number(
+            document.getElementById("pullUps")?.value || 0
+        );
+
+        // Legacy sitUps polje predstavlja Squats
+        const squats = Number(
+            document.getElementById("sitUps")?.value || 0
+        );
+
+        // Abdominal sit-ups
+        const absCount = Number(
+            document.getElementById("absCount")?.value || 0
+        );
+
+
+        // Prikupljanje Other Exercises
+        const otherExercises = [];
+
+        const exerciseNames = document.querySelectorAll(
+            "#otherExercisesList .otherExerciseName"
+        );
+
+        const exerciseRepetitions = document.querySelectorAll(
+            "#otherExercisesList .otherExerciseReps"
+        );
+
+        exerciseNames.forEach((nameInput, index) => {
+
+            const exerciseName = nameInput.value.trim();
+
+            const repetitions = Number(
+                exerciseRepetitions[index]?.value || 0
+            );
+
+            if (exerciseName !== "") {
+
+                otherExercises.push({
+                    exercise: exerciseName,
+                    repetitions: repetitions
+                });
+
+            }
+        });
+
+
+        // Pozivanje algoritma za kalorije
+        const result = calculateTrainingCalories({
+
+            duration: duration,
+            restTime: restTime,
+
+            pushUps: pushUps,
+            pullUps: pullUps,
+
+            sitUps: squats,
+            absCount: absCount,
+
+            otherExercises: otherExercises
+
+        });
+
+
+        // Provera rezultata
+        if (!result) {
+            alert("Unable to calculate calories. Please check your training data and body weight.");
+            return;
+        }
+
+
+        // Čuvanje obračunatih vrednosti
+        calculatedTrainingCalories = result.calories;
+        calculatedTrainingRestTime = restTime;
+
+
+        // Prikaz rezultata
+        trainingCaloriesResult.innerHTML =
+            "Estimated Calories: " + result.calories + " kcal";
+
+        trainingCaloriesResult.style.display = "block";
+
+
+        // Zatvaranje pomoćnih popup prozora
+        restTimeCaloriesPopup.style.display = "none";
+
+        const otherExercisesPopup =
+            document.getElementById("otherExercisesPopup");
+
+        if (otherExercisesPopup) {
+            otherExercisesPopup.style.display = "none";
+        }
+
+    });
+}
+
 window.saveTraining = saveTraining;
 window.initMap = initMap;
