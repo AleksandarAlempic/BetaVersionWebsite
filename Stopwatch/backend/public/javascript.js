@@ -1158,8 +1158,12 @@ setText("#calculateTrainingCaloriesBtn", t.calculateCaloriesButton);
 
 const caloriesResult = document.getElementById("trainingCaloriesResult");
 
-if (caloriesResult && !caloriesResult.textContent.trim()) {
-    caloriesResult.textContent = t.estimatedCalories;
+if (caloriesResult && caloriesResult.style.display !== "none") {
+    const match = caloriesResult.textContent.match(/(\d+)\s*kcal/i);
+
+    if (match) {
+        caloriesResult.textContent = t.estimatedCalories + ": " + match[1] + " kcal";
+    }
 }
 
 setText("#restTimeCaloriesPopup h2", t.restTimeTitle);
@@ -6035,10 +6039,13 @@ if (confirmTrainingCaloriesBtn) {
 
 
         // Prikaz rezultata
-        trainingCaloriesResult.innerHTML =
-            "Estimated Calories: " + result.calories + " kcal";
+      
+const currentTranslations = trainingTranslations[currentLanguage];
 
-        trainingCaloriesResult.style.display = "block";
+trainingCaloriesResult.textContent =
+    currentTranslations.estimatedCalories + ": " + result.calories + " kcal";
+
+trainingCaloriesResult.style.display = "block";
 
 
         // Zatvaranje pomoćnih popup prozora
