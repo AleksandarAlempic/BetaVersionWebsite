@@ -1095,6 +1095,11 @@ const trainingTranslations = {
     sitUpsLabel: "Sit Ups",
     absCountLabel: "Abs",
     durationLabel: "Duration (min)",
+      calculateCaloriesButton: "Calculate Calories",
+estimatedCalories: "Estimated Calories",
+restTimeTitle: "Rest Time",
+restTimeLabel: "Rest Time (minutes):",
+calculateButton: "Calculate",
 closeOtherExercises: "Close",
 
     otherExerciseLabel: "Other Exercise",
@@ -1117,6 +1122,11 @@ closeOtherExercises: "Close",
     sitUpsLabel: "Čučnjevi",
     absCountLabel: "Trbušnjaci",
     durationLabel: "Trajanje (min)",
+      calculateCaloriesButton: "Izračunaj kalorije",
+estimatedCalories: "Procena kalorija",
+restTimeTitle: "Vreme odmora",
+restTimeLabel: "Vreme odmora (minuta):",
+calculateButton: "Izračunaj",
 closeOtherExercises: "Zatvori",
     otherExerciseLabel: "Ostale vežbe",
     otherExercisesTitle: "Ostale vežbe",
@@ -1143,6 +1153,18 @@ function updateTrainingPopupLanguage(lang) {
   };
 
   // MAIN ADD TRAINING POPUP
+    // CALORIES AND REST TIME
+setText("#calculateTrainingCaloriesBtn", t.calculateCaloriesButton);
+
+const caloriesResult = document.getElementById("trainingCaloriesResult");
+
+if (caloriesResult && !caloriesResult.textContent.trim()) {
+    caloriesResult.textContent = t.estimatedCalories;
+}
+
+setText("#restTimeCaloriesPopup h2", t.restTimeTitle);
+setText('label[for="restTimeInput"]', t.restTimeLabel);
+setText("#confirmTrainingCaloriesBtn", t.calculateButton);
   setText("#fetchAddTrainingButton", t.addTrainingButton);
   setText('label[for="trainingName"]', t.trainingNameLabel);
   setText('label[for="userName"]', t.userNameLabel);
