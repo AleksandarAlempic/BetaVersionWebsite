@@ -288,7 +288,7 @@ function calculateTrainingCalories({
 const referenceDensity = 3;
 const intensityFactor = Math.max(
     0.5,
-    Math.min(2.0, density / referenceDensity)
+    density / referenceDensity
 );
 
 // Aktivne kalorije
