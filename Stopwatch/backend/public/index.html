@@ -1334,7 +1334,8 @@ text-shadow: 2px 2px 2px #000;
     "></div>
 
 </div>
-      <!-- REST TIME POPUP -->
+
+<!-- REST TIME POPUP -->
 <div id="restTimeCaloriesPopup" style="
     display: none;
     position: fixed;
@@ -1348,7 +1349,28 @@ text-shadow: 2px 2px 2px #000;
     border-radius: 5px;
     z-index: 10001;
     text-align: center;
+    position: fixed;
 ">
+
+    <!-- CLOSE BUTTON -->
+    <button
+        type="button"
+        id="closeRestTimeCaloriesPopup"
+        onclick="document.getElementById('restTimeCaloriesPopup').style.display='none'"
+        style="
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: black;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        "
+        aria-label="Close"
+    >×</button>
 
     <h2 style="margin-top: 0;">Rest Time</h2>
 
