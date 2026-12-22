@@ -3333,6 +3333,13 @@ addTrainingButton.addEventListener('click', () => {
 
     trainingPopupMode = "add";
 
+    // ENABLE CALCULATE CALORIES
+    const calculateBtn = document.getElementById("calculateTrainingCaloriesBtn");
+
+    if (calculateBtn) {
+        calculateBtn.disabled = false;
+    }
+
     // Omogući unos
     document.getElementById("trainingName").readOnly = false;
     // document.getElementById("userName").readOnly = false;
