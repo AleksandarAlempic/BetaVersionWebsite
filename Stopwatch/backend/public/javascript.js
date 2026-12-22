@@ -2848,6 +2848,10 @@ function openTrainingPopup(training) {
             training.duration || 0; 
     } 
 
+    // OVDE DODAJ POZIV
+displayTrainingCalories(training);
+
+
     // =================== READ ONLY ===================
 
     document.getElementById("trainingName").readOnly = true;
