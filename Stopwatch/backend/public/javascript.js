@@ -530,6 +530,33 @@ function createMap(lat, lng) {
     }, 300);
 }
 
+
+// TRAINING DETAILS - CALORIES DISPLAY
+function displayTrainingCalories(training) {
+    const calculateBtn = document.getElementById("calculateTrainingCaloriesBtn");
+    const caloriesResult = document.getElementById("trainingCaloriesResult");
+
+
+    // Calculate Calories is always disabled in Training Details
+    if (calculateBtn) {
+        calculateBtn.disabled = true;
+    }
+
+    // Display saved calories only
+    if (!caloriesResult) return;
+
+    const calories = Number(training?.calories);
+
+    if (Number.isFinite(calories) && calories > 0) {
+        caloriesResult.textContent =
+            `Estimated Calories: ${Math.round(calories)} kcal`;
+        caloriesResult.style.display = "block";
+    } else {
+        caloriesResult.textContent = "";
+        caloriesResult.style.display = "none";
+    }
+}
+
 function updateUserLocation(centerMap = false) {
     if (!map) return;
 
