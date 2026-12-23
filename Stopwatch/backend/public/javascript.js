@@ -1850,15 +1850,23 @@ function showAllRoutes(group, marker) {
     );
 
 routePopup.once("add", () => {
+    console.log("1. ROUTE POPUP ADD EVENT EXECUTED");
+
     const popupElement = routePopup.getElement();
 
-    if (!popupElement) return;
+    if (!popupElement) {
+        console.error("POPUP ELEMENT NOT FOUND");
+        return;
+    }
 
     popupElement.addEventListener("click", (event) => {
 
         if (event.target.closest(".leaflet-popup-close-button")) {
             return;
         }
+
+        console.log("2. ROUTE POPUP HANDLER EXECUTED");
+        console.log("3. SELECTED ROUTE:", route);
 
         openRouteDetailsPopup(route);
     });
