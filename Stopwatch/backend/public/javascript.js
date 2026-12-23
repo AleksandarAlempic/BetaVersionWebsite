@@ -1849,28 +1849,24 @@ function showAllRoutes(group, marker) {
         getRoutePopupContent(route)
     );
 
-routePopup.once("add", () => {
-    console.log("1. ROUTE POPUP ADD EVENT EXECUTED");
+routePopup.openOn(map);
 
-    const popupElement = routePopup.getElement();
+const popupElement = routePopup.getElement();
 
-    if (!popupElement) {
-        console.error("POPUP ELEMENT NOT FOUND");
-        return;
-    }
+console.log("POPUP ELEMENT:", !!popupElement);
 
+if (popupElement) {
     popupElement.addEventListener("click", (event) => {
 
         if (event.target.closest(".leaflet-popup-close-button")) {
             return;
         }
 
-        console.log("2. ROUTE POPUP HANDLER EXECUTED");
-        console.log("3. SELECTED ROUTE:", route);
+        console.log("OPENING ROUTE DETAILS:", route);
 
         openRouteDetailsPopup(route);
     });
-});
+}
 
 routePopup.openOn(map);
                 }
