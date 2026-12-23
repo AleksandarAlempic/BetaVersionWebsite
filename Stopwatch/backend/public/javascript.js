@@ -1404,15 +1404,15 @@ musicPlayer.addEventListener('click', () => {
 });
 
 // =================== MAP VISIBILITY TOGGLE ===================
-checkboxRoot.addEventListener('click', () => {
+checkboxRoot.addEventListener('change', () => {
 
-    const hideMap = checkboxRoot.checked;
+    const mapContainer = document.getElementById("map-content");
 
-    // Sakrij ili prikaži samo mapu
-    Map.style.display = hideMap ? "none" : "block";
+    mapContainer.style.display = checkboxRoot.checked
+        ? "none"
+        : "block";
 
-    // Kada se mapa ponovo prikaže, Leaflet mora da osveži dimenzije
-    if (!hideMap) {
+    if (!checkboxRoot.checked) {
         setTimeout(() => {
             if (map) map.invalidateSize();
         }, 300);
