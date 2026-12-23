@@ -1408,9 +1408,9 @@ checkboxRoot.addEventListener('change', () => {
 
     const mapContainer = document.getElementById("map-content");
 
-    mapContainer.style.display = checkboxRoot.checked
-        ? "none"
-        : "block";
+   mapContainer.style.visibility = checkboxRoot.checked
+    ? "hidden"
+    : "visible";
 
     if (!checkboxRoot.checked) {
         setTimeout(() => {
