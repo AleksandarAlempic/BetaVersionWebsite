@@ -1840,15 +1840,30 @@ function showAllRoutes(group, marker) {
 
                     closeMapGroupList();
 
-                    L.popup({ className: 'routePopup' })
-                        .setLatLng([
-                            coords[0].lat,
-                            coords[0].lng
-                        ])
-                        .setContent(
-                            getRoutePopupContent(route)
-                        )
-                        .openOn(map);
+                   const routePopup = L.popup({ className: 'routePopup' })
+    .setLatLng([
+        coords[0].lat,
+        coords[0].lng
+    ])
+    .setContent(
+        getRoutePopupContent(route)
+    )
+    .openOn(map);
+
+routePopup.once("add", () => {
+    const popupElement = routePopup.getElement();
+
+    if (!popupElement) return;
+
+    popupElement.addEventListener("click", (event) => {
+
+        if (event.target.closest(".leaflet-popup-close-button")) {
+            return;
+        }
+
+        openRouteDetailsPopup(route);
+    });
+});
                 }
             });
         });
