@@ -1405,29 +1405,19 @@ musicPlayer.addEventListener('click', () => {
 
 // =================== MAP VISIBILITY TOGGLE ===================
 checkboxRoot.addEventListener('click', () => {
-  if (checkboxRoot.checked) {
-    Root.style.display = "none";
-    distance.style.display = "none";
-    speed.style.display = "none";
-  } else {
-    Root.style.display = "block";
-    distance.style.display = "block";
-    speed.style.display = "block";
 
-    // ⬅ OVDE je ključno: obavesti Leaflet da ponovo meri dimenzije
-    setTimeout(() => {
-      if (map) map.invalidateSize();
-    }, 300); // mali delay da DOM završi render
-  }
+    const hideMap = checkboxRoot.checked;
 
-  const pointer = checkboxRoot.checked ? "none" : "auto";
-  Map.style.pointerEvents = pointer;
-  startRouteButton.style.display = checkboxRoot.checked ? "none" : "block";
-  stopRouteButton.style.display = checkboxRoot.checked ? "none" : "block";
-  fetchNearbyRoutesButton.style.display = checkboxRoot.checked ? "none" : "block";
-  fetchNearbyTrainingsButton.style.display = checkboxRoot.checked ? "none" : "block";
-  addTrainingButton.style.display = checkboxRoot.checked ? "none" : "block";
-  playListBtn.style.display = checkboxRoot.checked ? "none" : "block";
+    // Sakrij ili prikaži samo mapu
+    Map.style.display = hideMap ? "none" : "block";
+
+    // Kada se mapa ponovo prikaže, Leaflet mora da osveži dimenzije
+    if (!hideMap) {
+        setTimeout(() => {
+            if (map) map.invalidateSize();
+        }, 300);
+    }
+
 });
 window.addEventListener('load', () => {
 
