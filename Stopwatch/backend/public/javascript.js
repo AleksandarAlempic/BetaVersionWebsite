@@ -1406,13 +1406,17 @@ musicPlayer.addEventListener('click', () => {
 // =================== MAP VISIBILITY TOGGLE ===================
 checkboxRoot.addEventListener('change', () => {
 
+    const hide = checkboxRoot.checked;
+
     const mapContainer = document.getElementById("map-content");
 
-   mapContainer.style.visibility = checkboxRoot.checked
-    ? "hidden"
-    : "visible";
+    mapContainer.style.visibility = hide ? "hidden" : "visible";
 
-    if (!checkboxRoot.checked) {
+    startRouteButton.style.display = hide ? "none" : "block";
+    stopRouteButton.style.display = hide ? "none" : "block";
+    fetchNearbyRoutesButton.style.display = hide ? "none" : "block";
+
+    if (!hide) {
         setTimeout(() => {
             if (map) map.invalidateSize();
         }, 300);
