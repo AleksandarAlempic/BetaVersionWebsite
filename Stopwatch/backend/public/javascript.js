@@ -1840,15 +1840,14 @@ function showAllRoutes(group, marker) {
 
                     closeMapGroupList();
 
-                   const routePopup = L.popup({ className: 'routePopup' })
+             const routePopup = L.popup({ className: 'routePopup' })
     .setLatLng([
         coords[0].lat,
         coords[0].lng
     ])
     .setContent(
         getRoutePopupContent(route)
-    )
-    .openOn(map);
+    );
 
 routePopup.once("add", () => {
     const popupElement = routePopup.getElement();
@@ -1864,6 +1863,8 @@ routePopup.once("add", () => {
         openRouteDetailsPopup(route);
     });
 });
+
+routePopup.openOn(map);
                 }
             });
         });
